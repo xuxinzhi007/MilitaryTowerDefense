@@ -1,0 +1,21 @@
+Military Tower Defense 0.1.11 explosion sprites - sources and licenses
+
+MTD_fx_mortar_00..38.png
+  Frames 1-39 of explosion0001-sheet_211x219.png (side-view fireball rising into smoke)
+  "explosion spritesheet low res" by dirkwybe, OpenGameArt.org
+  https://opengameart.org/content/explosion-spritesheet-low-res
+  License: CC0 1.0 (public domain)
+  Changes: cut into frames, downscaled, first 6 frames moved down so the fireball sits on the ground.
+
+MTD_fx_claymore_00..47.png
+  Frames 1-48 of explosion0004-sheet_300x300.png (top-down burst with radial sparks)
+  Same source and license as above. Changes: cut into frames, downscaled.
+
+MTD_fx_flash_00..02.png, MTD_fx_dust_00..02.png, MTD_fx_smoke_00..02.png
+  Kenney "Smoke Particle Assets" (Flash, White puff, Black smoke), OpenGameArt.org
+  https://opengameart.org/content/smoke-particle-assets
+  https://kenney.nl/assets/smoke-particles
+  License: CC0 1.0 (credit Kenney.nl optional)
+  Changes: cropped, downscaled.
+
+CC0: https://creativecommons.org/publicdomain/zero/1.0/

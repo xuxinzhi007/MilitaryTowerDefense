@@ -1,0 +1,136 @@
+module MilitaryTowerDefense
+{
+    model MTD_KitConcertinaWire
+    {
+        mesh = MilitaryTowerDefense/15_ConcertinaWire,
+        scale = 0.18,
+        static = true,
+    }
+
+    model MTD_KitTripFlare
+    {
+        mesh = MilitaryTowerDefense/16_TripFlare,
+        scale = 0.35,
+        static = true,
+    }
+
+    model MTD_KitShotgunNest
+    {
+        mesh = MilitaryTowerDefense/17_ShotgunNest,
+        scale = 0.18,
+        static = true,
+    }
+
+    model MTD_KitGrenadeNest
+    {
+        mesh = MilitaryTowerDefense/18_GrenadeNest,
+        scale = 0.18,
+        static = true,
+    }
+
+    model MTD_KitSandbagBunker
+    {
+        mesh = MilitaryTowerDefense/19_SandbagBunker,
+        scale = 0.16,
+        static = true,
+    }
+
+    model MTD_KitSpikePit
+    {
+        mesh = MilitaryTowerDefense/20_SpikePit,
+        scale = 0.18,
+        static = true,
+    }
+
+    model MTD_KitMotionSensor
+    {
+        mesh = MilitaryTowerDefense/21_MotionSensor,
+        scale = 0.28,
+        static = true,
+    }
+
+    model MTD_KitCamoNet
+    {
+        mesh = MilitaryTowerDefense/22_CamoNet,
+        scale = 0.18,
+        static = true,
+    }
+
+    model MTD_MortarShell
+    {
+        mesh = MilitaryTowerDefense/30_PropMortarShell,
+        scale = 0.45,
+        static = true,
+    }
+
+    model MTD_Round40mm
+    {
+        mesh = MilitaryTowerDefense/31_PropRound40mm,
+        scale = 0.55,
+        static = true,
+    }
+
+    model MTD_AmmoCrate556
+    {
+        mesh = MilitaryTowerDefense/32_PropAmmoCrate556,
+        scale = 0.35,
+        static = true,
+    }
+
+    model MTD_AmmoCrate308
+    {
+        mesh = MilitaryTowerDefense/33_PropAmmoCrate308,
+        scale = 0.35,
+        static = true,
+    }
+
+    model MTD_MortarShellCrate
+    {
+        mesh = MilitaryTowerDefense/34_PropMortarShellCrate,
+        scale = 0.3,
+        static = true,
+    }
+
+    model MTD_Round40mmCrate
+    {
+        mesh = MilitaryTowerDefense/35_PropRound40Crate,
+        scale = 0.32,
+        static = true,
+    }
+
+    model MTD_ShotgunShellCrate
+    {
+        mesh = MilitaryTowerDefense/36_PropShotgunCrate,
+        scale = 0.32,
+        static = true,
+    }
+
+    model MTD_SupplyCrate
+    {
+        mesh = MilitaryTowerDefense/37_PropSupplyCrate,
+        scale = 0.28,
+        static = true,
+    }
+
+    model MTD_FieldRepairKit
+    {
+        mesh = MilitaryTowerDefense/38_PropRepairKit,
+        scale = 0.4,
+        static = true,
+    }
+
+    model MTD_FieldMedkit
+    {
+        mesh = MilitaryTowerDefense/39_PropMedkit,
+        scale = 0.4,
+        static = true,
+    }
+
+    model MTD_SignalFlare
+    {
+        mesh = MilitaryTowerDefense/40_PropSignalFlare,
+        scale = 0.55,
+        static = true,
+    }
+
+}

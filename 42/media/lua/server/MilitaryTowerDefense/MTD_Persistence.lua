@@ -1,0 +1,93 @@
+if isClient() then return end
+
+require "MilitaryTowerDefense/MTD_Defs"
+require "MilitaryTowerDefense/MTD_Utils"
+
+MilitaryTowerDefense = MilitaryTowerDefense or {}
+local MTD = MilitaryTowerDefense
+
+local function blank()
+    return {
+        version = 1,
+        emplacements = {},
+        bases = {},
+    }
+end
+
+function MTD.getData()
+    local data = ModData.getOrCreate(MTD.MODDATA_KEY)
+    if not data.version then
+        local b = blank()
+        for k, v in pairs(b) do data[k] = v end
+    end
+    data.emplacements = data.emplacements or {}
+    data.bases = data.bases or {}
+    return data
+end
+
+function MTD.saveTransmit()
+    ModData.transmit(MTD.MODDATA_KEY)
+end
+
+function MTD.findEmplacementAt(x, y, z)
+    local data = MTD.getData()
+    local key = MTD.makeKey(x, y, z)
+    return data.emplacements[key], key
+end
+
+function MTD.findBaseNear(x, y, z, radius)
+    local data = MTD.getData()
+    local r2 = (radius or 40) * (radius or 40)
+    local best, bestD = nil, nil
+    for _, base in pairs(data.bases) do
+        if (base.z or 0) == (z or 0) then
+            local d = MTD.dist2(x, y, base.x, base.y)
+            if d <= r2 and (not bestD or d < bestD) then
+                best, bestD = base, d
+            end
+        end
+    end
+    return best
+end
+
+function MTD.ensureBaseForAnchor(emp)
+    local data = MTD.getData()
+    local def = MTD.getDef(emp.type)
+    if not def or not def.isBaseAnchor then
+        return MTD.findBaseNear(emp.x, emp.y, emp.z, 40)
+    end
+    local id = emp.key
+    local base = data.bases[id]
+    if not base then
+        local sb = MTD.getSandbox()
+        local intervalHours = (sb.HordeIntervalDays or 7) * 24
+        base = {
+            id = id,
+            x = emp.x,
+            y = emp.y,
+            z = emp.z,
+            nextHordeAtHours = MTD.worldAgeHours() + intervalHours,
+            warningSent = false,
+            hordeActive = false,
+            hordeWave = 0,
+            hordeSpawned = 0,
+            hordeTarget = 0,
+            earlyTriggered = false,
+            earlyBonus = 1.0,
+            attractorOn = false,
+            attractorBy = nil,
+        }
+        data.bases[id] = base
+    else
+        base.x, base.y, base.z = emp.x, emp.y, emp.z
+    end
+    emp.baseId = id
+    return base
+end
+
+Events.OnInitGlobalModData.Add(function(isNewGame)
+    MTD.getData()
+    print("[MilitaryTowerDefense] ModData ready newGame=" .. tostring(isNewGame))
+end)
+
+print("[MilitaryTowerDefense] MTD_Persistence loaded")

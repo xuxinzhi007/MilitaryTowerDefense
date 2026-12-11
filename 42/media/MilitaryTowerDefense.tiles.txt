@@ -1,0 +1,509 @@
+version = 1
+tileset
+{
+    file = mtd_fort_01
+    size = 8,6
+    id = 1
+    // mtd_fort_01_0
+    tile
+    {
+        xy = 0,0
+        BlocksPlacement =
+        CustomName = MTD_SandbagBarrier
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_1
+    tile
+    {
+        xy = 1,0
+        BlocksPlacement =
+        CustomName = MTD_SandbagBarrier
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_2
+    tile
+    {
+        xy = 2,0
+        BlocksPlacement =
+        CustomName = MTD_BarbedWire
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        WallWTrans =
+        HoppableW =
+        Material = MetalWire
+    }
+    // mtd_fort_01_3
+    tile
+    {
+        xy = 3,0
+        BlocksPlacement =
+        CustomName = MTD_BarbedWire
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        WallNTrans =
+        HoppableN =
+        Material = MetalWire
+    }
+    // mtd_fort_01_4
+    tile
+    {
+        xy = 4,0
+        BlocksPlacement =
+        CustomName = MTD_Hedgehog
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = MetalBars
+        solidtrans =
+    }
+    // mtd_fort_01_5
+    tile
+    {
+        xy = 5,0
+        BlocksPlacement =
+        CustomName = MTD_Hedgehog
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = MetalBars
+        solidtrans =
+    }
+    // mtd_fort_01_6
+    tile
+    {
+        xy = 6,0
+        BlocksPlacement =
+        CustomName = MTD_Trench
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        HoppableN =
+        HoppableW =
+        Material = Sandbag
+    }
+    // mtd_fort_01_7
+    tile
+    {
+        xy = 7,0
+        BlocksPlacement =
+        CustomName = MTD_Trench
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        HoppableN =
+        HoppableW =
+        Material = Sandbag
+    }
+    // mtd_fort_01_8
+    tile
+    {
+        xy = 0,1
+        BlocksPlacement =
+        CustomName = MTD_MGNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_9
+    tile
+    {
+        xy = 1,1
+        BlocksPlacement =
+        CustomName = MTD_MGNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_10
+    tile
+    {
+        xy = 2,1
+        BlocksPlacement =
+        CustomName = MTD_SniperNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_11
+    tile
+    {
+        xy = 3,1
+        BlocksPlacement =
+        CustomName = MTD_SniperNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_12
+    tile
+    {
+        xy = 4,1
+        BlocksPlacement =
+        CustomName = MTD_Mortar
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = MetalScrap
+        solidtrans =
+    }
+    // mtd_fort_01_13
+    tile
+    {
+        xy = 5,1
+        BlocksPlacement =
+        CustomName = MTD_Mortar
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = MetalScrap
+        solidtrans =
+    }
+    // mtd_fort_01_14
+    tile
+    {
+        xy = 6,1
+        BlocksPlacement =
+        CustomName = MTD_Claymore
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = MetalScrap
+    }
+    // mtd_fort_01_15
+    tile
+    {
+        xy = 7,1
+        BlocksPlacement =
+        CustomName = MTD_Claymore
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = MetalScrap
+    }
+    // mtd_fort_01_16
+    tile
+    {
+        xy = 0,2
+        BlocksPlacement =
+        CustomName = MTD_Searchlight
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_17
+    tile
+    {
+        xy = 1,2
+        BlocksPlacement =
+        CustomName = MTD_Searchlight
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_18
+    tile
+    {
+        xy = 2,2
+        BlocksPlacement =
+        CustomName = MTD_Alarm
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_19
+    tile
+    {
+        xy = 3,2
+        BlocksPlacement =
+        CustomName = MTD_Alarm
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_20
+    tile
+    {
+        xy = 4,2
+        BlocksPlacement =
+        CustomName = MTD_ObservationPost
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_21
+    tile
+    {
+        xy = 5,2
+        BlocksPlacement =
+        CustomName = MTD_ObservationPost
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_22
+    tile
+    {
+        xy = 6,2
+        BlocksPlacement =
+        CustomName = MTD_Terminal
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_23
+    tile
+    {
+        xy = 7,2
+        BlocksPlacement =
+        CustomName = MTD_Terminal
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_24
+    tile
+    {
+        xy = 0,3
+        BlocksPlacement =
+        CustomName = MTD_RadioAttractor
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_25
+    tile
+    {
+        xy = 1,3
+        BlocksPlacement =
+        CustomName = MTD_RadioAttractor
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_26
+    tile
+    {
+        xy = 2,3
+        BlocksPlacement =
+        CustomName = MTD_ConcertinaWire
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        WallWTrans =
+        HoppableW =
+        Material = MetalWire
+    }
+    // mtd_fort_01_27
+    tile
+    {
+        xy = 3,3
+        BlocksPlacement =
+        CustomName = MTD_ConcertinaWire
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        WallNTrans =
+        HoppableN =
+        Material = MetalWire
+    }
+    // mtd_fort_01_28
+    tile
+    {
+        xy = 4,3
+        BlocksPlacement =
+        CustomName = MTD_TripFlare
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_29
+    tile
+    {
+        xy = 5,3
+        BlocksPlacement =
+        CustomName = MTD_TripFlare
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_30
+    tile
+    {
+        xy = 6,3
+        BlocksPlacement =
+        CustomName = MTD_ShotgunNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_31
+    tile
+    {
+        xy = 7,3
+        BlocksPlacement =
+        CustomName = MTD_ShotgunNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_32
+    tile
+    {
+        xy = 0,4
+        BlocksPlacement =
+        CustomName = MTD_GrenadeNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_33
+    tile
+    {
+        xy = 1,4
+        BlocksPlacement =
+        CustomName = MTD_GrenadeNest
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_34
+    tile
+    {
+        xy = 2,4
+        BlocksPlacement =
+        CustomName = MTD_SandbagBunker
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_35
+    tile
+    {
+        xy = 3,4
+        BlocksPlacement =
+        CustomName = MTD_SandbagBunker
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Sandbag
+        MaterialType = Sand
+        solidtrans =
+    }
+    // mtd_fort_01_36
+    tile
+    {
+        xy = 4,4
+        BlocksPlacement =
+        CustomName = MTD_SpikePit
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        HoppableN =
+        HoppableW =
+        Material = Sandbag
+    }
+    // mtd_fort_01_37
+    tile
+    {
+        xy = 5,4
+        BlocksPlacement =
+        CustomName = MTD_SpikePit
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        HoppableN =
+        HoppableW =
+        Material = Sandbag
+    }
+    // mtd_fort_01_38
+    tile
+    {
+        xy = 6,4
+        BlocksPlacement =
+        CustomName = MTD_MotionSensor
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_39
+    tile
+    {
+        xy = 7,4
+        BlocksPlacement =
+        CustomName = MTD_MotionSensor
+        GroupName = MilitaryTowerDefense
+        NoWallLighting =
+        Material = Electric
+    }
+    // mtd_fort_01_40
+    tile
+    {
+        xy = 0,5
+        BlocksPlacement =
+        CustomName = MTD_CamoNet
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Fabric
+        HoppableN =
+        HoppableW =
+    }
+    // mtd_fort_01_41
+    tile
+    {
+        xy = 1,5
+        BlocksPlacement =
+        CustomName = MTD_CamoNet
+        GroupName = MilitaryTowerDefense
+        IsLow =
+        NoWallLighting =
+        Material = Fabric
+        HoppableN =
+        HoppableW =
+    }
+}

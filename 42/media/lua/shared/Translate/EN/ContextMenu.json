@@ -1,0 +1,15 @@
+{
+    "ContextMenu_MTD_DeployMenu": "Deploy Firebase Emplacement",
+    "ContextMenu_MTD_DeployHere": "Deploy here: %1",
+    "ContextMenu_MTD_Emplacement": "Firebase: %1",
+    "ContextMenu_MTD_Reload": "Reload ammo",
+    "ContextMenu_MTD_Toggle": "Toggle autofire",
+    "ContextMenu_MTD_Repair": "Repair emplacement",
+    "ContextMenu_MTD_AttractorOn": "Start broadcast (attract horde)",
+    "ContextMenu_MTD_AttractorOff": "Stop broadcast",
+    "ContextMenu_MTD_OpenTerminal": "Open command terminal",
+    "ContextMenu_MTD_Pickup": "Dismantle and recover kit",
+    "ContextMenu_MTD_ReloadAmmo": "Reload ammo (%1)",
+    "ContextMenu_MTD_UseSignalFlare": "Use signal flare",
+    "ContextMenu_MTD_UseFieldMedkit": "Use field medkit (emergency treat)"
+}

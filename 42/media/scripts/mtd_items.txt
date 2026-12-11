@@ -1,0 +1,322 @@
+module MilitaryTowerDefense
+{
+    item KitSandbagBarrier
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 4.0,
+        Icon = MTD_SandbagBarrier,
+        WorldStaticModel = SandBag,
+        Tooltip = Tooltip_MTD_KitSandbagBarrier,
+    }
+
+    item KitBarbedWire
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 3.0,
+        Icon = MTD_BarbedWire,
+        WorldStaticModel = BarbedWire,
+        Tooltip = Tooltip_MTD_KitBarbedWire,
+    }
+
+    item KitConcertinaWire
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 4.0,
+        Icon = MTD_ConcertinaWire,
+        WorldStaticModel = MTD_KitConcertinaWire,
+        Tooltip = Tooltip_MTD_KitConcertinaWire,
+    }
+
+    item KitHedgehog
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 6.0,
+        Icon = MTD_Hedgehog,
+        WorldStaticModel = MetalPipe,
+        Tooltip = Tooltip_MTD_KitHedgehog,
+    }
+
+    item KitTrenchMarker
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 2.0,
+        Icon = MTD_Trench,
+        WorldStaticModel = Shovel,
+        Tooltip = Tooltip_MTD_KitTrenchMarker,
+    }
+
+    item KitMGNest
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 8.0,
+        Icon = MTD_MGNest,
+        WorldStaticModel = AssaultRifle,
+        Tooltip = Tooltip_MTD_KitMGNest,
+    }
+
+    item KitSniperNest
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 7.0,
+        Icon = MTD_SniperNest,
+        WorldStaticModel = HuntingRifle,
+        Tooltip = Tooltip_MTD_KitSniperNest,
+    }
+
+    item KitMortar
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 10.0,
+        Icon = MTD_Mortar,
+        WorldStaticModel = PipeBomb,
+        Tooltip = Tooltip_MTD_KitMortar,
+    }
+
+    item KitClaymore
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 3.0,
+        Icon = MTD_Claymore,
+        WorldStaticModel = TrapCrate,
+        Tooltip = Tooltip_MTD_KitClaymore,
+    }
+
+    item KitTripFlare
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 1.5,
+        Icon = MTD_TripFlare,
+        WorldStaticModel = MTD_KitTripFlare,
+        Tooltip = Tooltip_MTD_KitTripFlare,
+    }
+
+    item KitSearchlight
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = MTD_Searchlight,
+        WorldStaticModel = LightBulb,
+        Tooltip = Tooltip_MTD_KitSearchlight,
+    }
+
+    item KitAlarm
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 2.0,
+        Icon = MTD_Alarm,
+        WorldStaticModel = Timer,
+        Tooltip = Tooltip_MTD_KitAlarm,
+    }
+
+    item KitObservationPost
+    {
+        DisplayCategory = Furniture,
+        ItemType = base:normal,
+        Weight = 6.0,
+        Icon = MTD_ObservationPost,
+        WorldStaticModel = Newspaper,
+        Tooltip = Tooltip_MTD_KitObservationPost,
+    }
+
+    item KitTerminal
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = MTD_Terminal,
+        WorldStaticModel = ElectronicsScrap,
+        Tooltip = Tooltip_MTD_KitTerminal,
+    }
+
+    item KitRadioAttractor
+    {
+        DisplayCategory = Communications,
+        ItemType = base:normal,
+        Weight = 12.0,
+        Icon = MTD_RadioAttractor,
+        WorldStaticModel = HamRadio_Ground,
+        Tooltip = Tooltip_MTD_KitRadioAttractor,
+    }
+
+    item MortarShell
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 1.2,
+        Icon = MTD_MortarShell,
+        WorldStaticModel = MTD_MortarShell,
+        Tooltip = Tooltip_MTD_MortarShell,
+    }
+
+    item AmmoCrate556
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = MTD_AmmoCrate556,
+        WorldStaticModel = MTD_AmmoCrate556,
+        Tooltip = Tooltip_MTD_AmmoCrate556,
+    }
+
+    item AmmoCrate308
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = MTD_AmmoCrate308,
+        WorldStaticModel = MTD_AmmoCrate308,
+        Tooltip = Tooltip_MTD_AmmoCrate308,
+    }
+
+    item MortarShellCrate
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 6.0,
+        Icon = MTD_MortarShellCrate,
+        WorldStaticModel = MTD_MortarShellCrate,
+        Tooltip = Tooltip_MTD_MortarShellCrate,
+    }
+
+    item FieldRepairKit
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 2.5,
+        Icon = MTD_FieldRepairKit,
+        WorldStaticModel = MTD_FieldRepairKit,
+        Tooltip = Tooltip_MTD_FieldRepairKit,
+    }
+
+    item SupplyCrate
+    {
+        DisplayCategory = Container,
+        ItemType = base:normal,
+        Weight = 8.0,
+        Icon = MTD_SupplyCrate,
+        WorldStaticModel = MTD_SupplyCrate,
+        Tooltip = Tooltip_MTD_SupplyCrate,
+    }
+
+    item SignalFlare
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.4,
+        Icon = MTD_SignalFlare,
+        WorldStaticModel = MTD_SignalFlare,
+        Tooltip = Tooltip_MTD_SignalFlare,
+    }
+
+    item KitShotgunNest
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 7.5,
+        Icon = MTD_ShotgunNest,
+        WorldStaticModel = MTD_KitShotgunNest,
+        Tooltip = Tooltip_MTD_KitShotgunNest,
+    }
+
+    item KitGrenadeNest
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 8.0,
+        Icon = MTD_GrenadeNest,
+        WorldStaticModel = MTD_KitGrenadeNest,
+        Tooltip = Tooltip_MTD_KitGrenadeNest,
+    }
+
+    item KitSandbagBunker
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 8.0,
+        Icon = MTD_SandbagBunker,
+        WorldStaticModel = MTD_KitSandbagBunker,
+        Tooltip = Tooltip_MTD_KitSandbagBunker,
+    }
+
+    item KitSpikePit
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 4.0,
+        Icon = MTD_SpikePit,
+        WorldStaticModel = MTD_KitSpikePit,
+        Tooltip = Tooltip_MTD_KitSpikePit,
+    }
+
+    item KitMotionSensor
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 2.0,
+        Icon = MTD_MotionSensor,
+        WorldStaticModel = MTD_KitMotionSensor,
+        Tooltip = Tooltip_MTD_KitMotionSensor,
+    }
+
+    item KitCamoNet
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 3.0,
+        Icon = MTD_CamoNet,
+        WorldStaticModel = MTD_KitCamoNet,
+        Tooltip = Tooltip_MTD_KitCamoNet,
+    }
+
+    item Round40mm
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 0.4,
+        Icon = MTD_Round40mm,
+        WorldStaticModel = MTD_Round40mm,
+        Tooltip = Tooltip_MTD_Round40mm,
+    }
+
+    item Round40mmCrate
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 3.5,
+        Icon = MTD_Round40mmCrate,
+        WorldStaticModel = MTD_Round40mmCrate,
+        Tooltip = Tooltip_MTD_Round40mmCrate,
+    }
+
+    item ShotgunShellCrate
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 4.0,
+        Icon = MTD_ShotgunShellCrate,
+        WorldStaticModel = MTD_ShotgunShellCrate,
+        Tooltip = Tooltip_MTD_ShotgunShellCrate,
+    }
+
+    item FieldMedkit
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 2.0,
+        Icon = MTD_FieldMedkit,
+        WorldStaticModel = MTD_FieldMedkit,
+        Tooltip = Tooltip_MTD_FieldMedkit,
+    }
+}

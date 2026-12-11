@@ -1,0 +1,631 @@
+module MilitaryTowerDefense
+{
+    craftRecipe MakeMTDSandbagBarrier
+    {
+        time = 120,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 4 [Base.Sandbag] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitSandbagBarrier,
+        }
+    }
+
+    craftRecipe MakeMTDBarbedWire
+    {
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.BarbedWire] mode:destroy,
+            item 1 [Base.Plank] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitBarbedWire,
+        }
+    }
+
+    craftRecipe MakeMTDConcertinaWire
+    {
+        time = 140,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 3 [Base.BarbedWire] mode:destroy,
+            item 2 [Base.Wire] mode:destroy,
+            item 1 [Base.MetalPipe] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitConcertinaWire,
+        }
+    }
+
+    craftRecipe MakeMTDHedgehog
+    {
+        time = 150,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 3 [Base.MetalPipe] mode:destroy,
+            item 1 [Base.WeldingRods] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitHedgehog,
+        }
+    }
+
+    craftRecipe MakeMTDTrenchMarker
+    {
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.Shovel] mode:keep,
+            item 2 [Base.Plank] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitTrenchMarker,
+        }
+    }
+
+    craftRecipe MakeMTDMGNest
+    {
+        time = 250,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 3 [Base.Sandbag] mode:destroy,
+            item 1 [Base.AssaultRifle] mode:destroy,
+            item 1 [Base.MetalPipe] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitMGNest,
+        }
+    }
+
+    craftRecipe MakeMTDSniperNest
+    {
+        time = 250,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 4 [Base.Plank] mode:destroy,
+            item 1 [Base.HuntingRifle;Base.VarmintRifle] mode:destroy,
+            item 1 [Base.SheetRope] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitSniperNest,
+        }
+    }
+
+    craftRecipe MakeMTDMortar
+    {
+        time = 300,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.MetalPipe] mode:destroy,
+            item 1 [Base.PipeBomb] mode:destroy,
+            item 2 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitMortar,
+        }
+    }
+
+    craftRecipe MakeMTDClaymore
+    {
+        time = 180,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.PipeBomb] mode:destroy,
+            item 1 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.Wire] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitClaymore,
+        }
+    }
+
+    craftRecipe MakeMTDTripFlare
+    {
+        time = 120,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.LightBulb] mode:destroy,
+            item 1 [Base.Wire] mode:destroy,
+            item 1 [Base.GunPowder],
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitTripFlare,
+        }
+    }
+
+    craftRecipe MakeMTDSearchlight
+    {
+        time = 150,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.LightBulb] mode:destroy,
+            item 1 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.ElectricWire] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitSearchlight,
+        }
+    }
+
+    craftRecipe MakeMTDAlarm
+    {
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.RadioReceiver] mode:destroy,
+            item 1 [Base.Battery] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitAlarm,
+        }
+    }
+
+    craftRecipe MakeMTDObservationPost
+    {
+        time = 200,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 6 [Base.Plank] mode:destroy,
+            item 4 [Base.Nails] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitObservationPost,
+        }
+    }
+
+    craftRecipe MakeMTDTerminal
+    {
+        time = 220,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 3 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.RadioTransmitter] mode:destroy,
+            item 1 [Base.Aluminum] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitTerminal,
+        }
+    }
+
+    craftRecipe MakeMTDRadioAttractor
+    {
+        time = 300,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.HamRadio1;Base.HamRadio2;Base.HamRadioMakeShift] mode:destroy,
+            item 2 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.ElectricWire] mode:destroy,
+            item 1 [Base.MetalPipe] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitRadioAttractor,
+        }
+    }
+
+    craftRecipe MakeMTDMortarShell
+    {
+        time = 120,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.ScrapMetal] mode:destroy,
+            item 2 [Base.GunPowder],
+        }
+        outputs
+        {
+            item 2 MilitaryTowerDefense.MortarShell,
+        }
+    }
+
+    craftRecipe MakeMTDAmmoCrate556
+    {
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 3 [Base.556Box] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.AmmoCrate556,
+        }
+    }
+
+    craftRecipe MakeMTDAmmoCrate308
+    {
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.308Box] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.AmmoCrate308,
+        }
+    }
+
+    craftRecipe MakeMTDMortarShellCrate
+    {
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 6 [MilitaryTowerDefense.MortarShell] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.MortarShellCrate,
+        }
+    }
+
+    craftRecipe MakeMTDFieldRepairKit
+    {
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.ScrapMetal] mode:destroy,
+            item 1 [Base.DuctTape] mode:destroy,
+            item 1 [Base.ElectronicsScrap] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.FieldRepairKit,
+        }
+    }
+
+    craftRecipe MakeMTDSignalFlare
+    {
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.LightBulb] mode:destroy,
+            item 1 [Base.GunPowder],
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 2 MilitaryTowerDefense.SignalFlare,
+        }
+    }
+
+    craftRecipe OpenMTDAmmoCrate556
+    {
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [MilitaryTowerDefense.AmmoCrate556] mode:destroy,
+        }
+        outputs
+        {
+            item 3 Base.556Box,
+        }
+    }
+
+    craftRecipe OpenMTDAmmoCrate308
+    {
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [MilitaryTowerDefense.AmmoCrate308] mode:destroy,
+        }
+        outputs
+        {
+            item 2 Base.308Box,
+        }
+    }
+
+    craftRecipe OpenMTDMortarShellCrate
+    {
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [MilitaryTowerDefense.MortarShellCrate] mode:destroy,
+        }
+        outputs
+        {
+            item 6 MilitaryTowerDefense.MortarShell,
+        }
+    }
+
+    craftRecipe OpenMTDSupplyCrate
+    {
+        time = 60,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [MilitaryTowerDefense.SupplyCrate] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.AmmoCrate556,
+            item 1 MilitaryTowerDefense.FieldRepairKit,
+            item 2 MilitaryTowerDefense.MortarShell,
+        }
+    }
+
+    craftRecipe MakeMTDShotgunNest
+    {
+        time = 240,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 3 [Base.Sandbag] mode:destroy,
+            item 1 [Base.Shotgun;Base.DoubleBarrelShotgun;Base.JS3T_Shotgun] mode:destroy,
+            item 1 [Base.MetalPipe] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitShotgunNest,
+        }
+    }
+
+    craftRecipe MakeMTDGrenadeNest
+    {
+        time = 280,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.Sandbag] mode:destroy,
+            item 1 [Base.PipeBomb] mode:destroy,
+            item 1 [Base.AssaultRifle;Base.AssaultRifle2] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitGrenadeNest,
+        }
+    }
+
+    craftRecipe MakeMTDSandbagBunker
+    {
+        time = 200,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 8 [Base.Sandbag] mode:destroy,
+            item 2 [Base.Plank] mode:destroy,
+            item 1 [Base.SheetMetal;Base.SmallSheetMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitSandbagBunker,
+        }
+    }
+
+    craftRecipe MakeMTDSpikePit
+    {
+        time = 160,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.Shovel] mode:keep,
+            item 4 [Base.WoodenStick;Base.TreeBranch2;Base.Twigs] mode:destroy,
+            item 1 [Base.BarbedWire] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitSpikePit,
+        }
+    }
+
+    craftRecipe MakeMTDMotionSensor
+    {
+        time = 140,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.Amplifier;Base.RadioReceiver;Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.ElectricWire] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitMotionSensor,
+        }
+    }
+
+    craftRecipe MakeMTDCamoNet
+    {
+        time = 120,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 4 [Base.Sheet] mode:destroy,
+            item 2 [Base.Rope;Base.SheetRope] mode:destroy,
+            item 1 [Base.Twine;Base.Wire] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitCamoNet,
+        }
+    }
+
+    craftRecipe MakeMTDRound40mm
+    {
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [Base.ScrapMetal] mode:destroy,
+            item 1 [Base.GunPowder],
+            item 1 [Base.TinCanEmpty;Base.SmallSheetMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 2 MilitaryTowerDefense.Round40mm,
+        }
+    }
+
+    craftRecipe MakeMTDRound40mmCrate
+    {
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 6 [MilitaryTowerDefense.Round40mm] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.Round40mmCrate,
+        }
+    }
+
+    craftRecipe MakeMTDShotgunShellCrate
+    {
+        time = 80,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.ShotgunShellsBox] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.ShotgunShellCrate,
+        }
+    }
+
+    craftRecipe MakeMTDFieldMedkit
+    {
+        time = 90,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.Bandage;Base.AlcoholBandage] mode:destroy,
+            item 1 [Base.Disinfectant;Base.AlcoholWipes] mode:destroy,
+            item 1 [Base.ScrapMetal;Base.LeatherStrips] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.FieldMedkit,
+        }
+    }
+
+    craftRecipe OpenMTDRound40mmCrate
+    {
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [MilitaryTowerDefense.Round40mmCrate] mode:destroy,
+        }
+        outputs
+        {
+            item 6 MilitaryTowerDefense.Round40mm,
+        }
+    }
+
+    craftRecipe OpenMTDShotgunShellCrate
+    {
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [MilitaryTowerDefense.ShotgunShellCrate] mode:destroy,
+        }
+        outputs
+        {
+            item 2 Base.ShotgunShellsBox,
+        }
+    }
+
+    craftRecipe OpenMTDFieldMedkit
+    {
+        time = 40,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 1 [MilitaryTowerDefense.FieldMedkit] mode:destroy,
+        }
+        outputs
+        {
+            item 2 Base.AlcoholBandage,
+            item 1 Base.Bandage,
+            item 1 Base.Disinfectant,
+            item 1 Base.Pills,
+        }
+    }
+}
