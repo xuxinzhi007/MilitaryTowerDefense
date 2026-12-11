@@ -628,4 +628,56 @@ module MilitaryTowerDefense
             item 1 Base.Pills,
         }
     }
+
+
+    craftRecipe MakeMTDReinforceKit
+    {
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.Plank] mode:destroy,
+            item 1 [Base.SheetMetal] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.ReinforceKit,
+        }
+    }
+
+    craftRecipe MakeMTDAmmoRackKit
+    {
+        time = 100,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.MetalPipe] mode:destroy,
+            item 1 [Base.SheetMetal] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.AmmoRackKit,
+        }
+    }
+
+    craftRecipe MakeMTDOpticsKit
+    {
+        time = 90,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.LightBulb] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.OpticsKit,
+        }
+    }
 }

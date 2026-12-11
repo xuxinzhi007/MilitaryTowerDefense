@@ -2,6 +2,7 @@ if isClient() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_Systems"
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
 local MTD = MilitaryTowerDefense
@@ -86,8 +87,21 @@ function MTD.ensureBaseForAnchor(emp)
 end
 
 Events.OnInitGlobalModData.Add(function(isNewGame)
-    MTD.getData()
+    local data = MTD.getData()
+    -- 0.1.31: fill upgrade/sector defaults for older saves (behavior stays omni / unupgraded).
+    if data and data.emplacements then
+        for _, emp in pairs(data.emplacements) do
+            if emp.upReinforced == nil then emp.upReinforced = 0 end
+            if emp.upAmmoRack == nil then emp.upAmmoRack = 0 end
+            if emp.upOptics == nil then emp.upOptics = 0 end
+            if emp.sector == nil or emp.sector == "" then
+                emp.sector = "ALL"
+            elseif MTD.normalizeSector then
+                emp.sector = MTD.normalizeSector(emp.sector)
+            end
+        end
+    end
     print("[MilitaryTowerDefense] ModData ready newGame=" .. tostring(isNewGame))
 end)
 
-print("[MilitaryTowerDefense] MTD_Persistence loaded")
+print("[MilitaryTowerDefense] MTD_Persistence loaded (0.1.31)")

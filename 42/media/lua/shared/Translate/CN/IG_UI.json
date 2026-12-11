@@ -124,5 +124,22 @@
     "IGUI_MTD_ReloadFail_NoAmmo_GrenadeNest": "补弹失败：背包里没有 40mm 榴弹或 40mm 榴弹箱。",
     "IGUI_MTD_MotionSensorAlert": "%1 探测到附近有僵尸接近！",
     "IGUI_MTD_FieldMedkitUsed": "已使用野战医疗包。",
-    "IGUI_MTD_FieldMedkitFail": "没有野战医疗包。"
+    "IGUI_MTD_FieldMedkitFail": "没有野战医疗包。",
+    "IGUI_MTD_Sector_ALL": "全向",
+    "IGUI_MTD_Status_Upgrades": "升级：加固%1 / 弹药架%2 / 光学%3",
+    "IGUI_MTD_Status_Sector": "负责扇区：%1",
+    "IGUI_MTD_Upgraded": "升级完成：%1 现为 %2 级",
+    "IGUI_MTD_UpgradeFail": "升级失败：%1",
+    "IGUI_MTD_UpgradeFail_NoMats": "升级失败：材料不够。可用对应升级套件，或按类型准备木板/金属板/废料、金属管，或电子废料与灯泡。",
+    "IGUI_MTD_UpgradeFail_Max": "升级失败：该升级已满级。",
+    "IGUI_MTD_UpgradeFail_NA": "升级失败：这座工事不适用该升级。",
+    "IGUI_MTD_UpgradeFail_Disabled": "升级失败：沙盒已关闭升级系统。",
+    "IGUI_MTD_SectorSet": "已设置负责扇区：%1",
+    "IGUI_MTD_SectorFail": "设置扇区失败：%1",
+    "IGUI_MTD_SectorFail_NA": "设置扇区失败：只有杀伤工事可以指定扇区。",
+    "IGUI_MTD_SectorFail_Disabled": "设置扇区失败：沙盒已关闭扇区系统。",
+    "IGUI_MTD_TermSector": "扇区 %1",
+    "IGUI_MTD_Upgrade_Reinforced": "加固",
+    "IGUI_MTD_Upgrade_AmmoRack": "弹药架",
+    "IGUI_MTD_Upgrade_Optics": "光学/测距"
 }

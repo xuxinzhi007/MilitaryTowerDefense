@@ -11,5 +11,11 @@
     "ContextMenu_MTD_Pickup": "Dismantle and recover kit",
     "ContextMenu_MTD_ReloadAmmo": "Reload ammo (%1)",
     "ContextMenu_MTD_UseSignalFlare": "Use signal flare",
-    "ContextMenu_MTD_UseFieldMedkit": "Use field medkit (emergency treat)"
+    "ContextMenu_MTD_UseFieldMedkit": "Use field medkit (emergency treat)",
+    "ContextMenu_MTD_UpgradeMenu": "Upgrade emplacement",
+    "ContextMenu_MTD_Upgrade_Reinforced": "Reinforce (HP) %1/%2",
+    "ContextMenu_MTD_Upgrade_AmmoRack": "Ammo rack (ammo cap) %1/%2",
+    "ContextMenu_MTD_Upgrade_Optics": "Optics / ranging (range) %1/%2",
+    "ContextMenu_MTD_SectorMenu": "Assigned sector: %1",
+    "ContextMenu_MTD_SectorCurrent": "✓ %1"
 }

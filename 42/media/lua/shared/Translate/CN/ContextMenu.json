@@ -11,5 +11,11 @@
     "ContextMenu_MTD_Pickup": "拆除并回收套件",
     "ContextMenu_MTD_ReloadAmmo": "补充弹药（%1）",
     "ContextMenu_MTD_UseSignalFlare": "使用信号照明弹",
-    "ContextMenu_MTD_UseFieldMedkit": "使用野战医疗包（紧急救治）"
+    "ContextMenu_MTD_UseFieldMedkit": "使用野战医疗包（紧急救治）",
+    "ContextMenu_MTD_UpgradeMenu": "升级工事",
+    "ContextMenu_MTD_Upgrade_Reinforced": "加固（耐久）%1/%2",
+    "ContextMenu_MTD_Upgrade_AmmoRack": "弹药架（弹药上限）%1/%2",
+    "ContextMenu_MTD_Upgrade_Optics": "光学/测距（射程）%1/%2",
+    "ContextMenu_MTD_SectorMenu": "负责扇区：%1",
+    "ContextMenu_MTD_SectorCurrent": "✓ %1"
 }

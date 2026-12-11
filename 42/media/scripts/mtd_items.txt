@@ -319,4 +319,35 @@ module MilitaryTowerDefense
         WorldStaticModel = MTD_FieldMedkit,
         Tooltip = Tooltip_MTD_FieldMedkit,
     }
+
+
+    item ReinforceKit
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 2.0,
+        Icon = MTD_FieldRepairKit,
+        WorldStaticModel = MTD_FieldRepairKit,
+        Tooltip = Tooltip_MTD_ReinforceKit,
+    }
+
+    item AmmoRackKit
+    {
+        DisplayCategory = Material,
+        ItemType = base:normal,
+        Weight = 2.5,
+        Icon = MTD_AmmoCrate556,
+        WorldStaticModel = MTD_AmmoCrate556,
+        Tooltip = Tooltip_MTD_AmmoRackKit,
+    }
+
+    item OpticsKit
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 1.5,
+        Icon = MTD_ObservationPost,
+        WorldStaticModel = MTD_KitMotionSensor,
+        Tooltip = Tooltip_MTD_OpticsKit,
+    }
 }

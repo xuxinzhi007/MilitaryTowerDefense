@@ -11,6 +11,8 @@ require "MilitaryTowerDefense/MTD_Horde"
 require "MilitaryTowerDefense/MTD_Attractor"
 require "MilitaryTowerDefense/MTD_Delay"
 require "MilitaryTowerDefense/MTD_Sense"
+require "MilitaryTowerDefense/MTD_Upgrade"
+require "MilitaryTowerDefense/MTD_Systems"
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
 local MTD = MilitaryTowerDefense
@@ -33,6 +35,10 @@ local function statusPayload()
             stopReason = emp._stopReason,
             owner = emp.owner,
             baseId = emp.baseId,
+            upReinforced = emp.upReinforced or 0,
+            upAmmoRack = emp.upAmmoRack or 0,
+            upOptics = emp.upOptics or 0,
+            sector = emp.sector or "ALL",
         })
     end
     local bases = {}
@@ -241,6 +247,73 @@ local function handleCommand(module, command, player, args)
             MTD.notifyPlayer(player, getText("IGUI_MTD_FieldMedkitUsed"))
         else
             MTD.notifyPlayer(player, getText("IGUI_MTD_FieldMedkitFail"))
+        end
+        return
+    end
+
+
+    if command == "Upgrade" then
+        local ok, n = false, "no_fn"
+        if MTD.upgradeEmplacement then
+            ok, n = MTD.upgradeEmplacement(player, args.key, args.track)
+        end
+        local msg
+        if ok then
+            local track = MTD.UPGRADE_TRACKS and MTD.UPGRADE_TRACKS[args.track] or nil
+            local tname = track and getText(track.displayKey) or tostring(args.track)
+            msg = getText("IGUI_MTD_Upgraded", tname, tostring(n))
+        else
+            local err = tostring(n or "")
+            if err == "no_mats" then
+                msg = getText("IGUI_MTD_UpgradeFail_NoMats")
+            elseif err == "max_level" then
+                msg = getText("IGUI_MTD_UpgradeFail_Max")
+            elseif err == "not_applicable" then
+                msg = getText("IGUI_MTD_UpgradeFail_NA")
+            elseif err == "disabled" then
+                msg = getText("IGUI_MTD_UpgradeFail_Disabled")
+            elseif err == "missing" then
+                msg = getText("IGUI_MTD_Fail_Missing")
+            else
+                msg = getText("IGUI_MTD_UpgradeFail", err)
+            end
+        end
+        MTD.notifyPlayer(player, msg)
+        if isServer() then
+            sendServerCommand(player, MTD.MOD_ID, "Status", statusPayload())
+        else
+            MTD._lastStatus = statusPayload()
+            if MTD.Client and MTD.Client.fireStatus then MTD.Client.fireStatus(MTD._lastStatus) end
+        end
+        return
+    end
+
+    if command == "SetSector" then
+        local ok, n = false, "no_fn"
+        if MTD.setEmplacementSector then
+            ok, n = MTD.setEmplacementSector(player, args.key, args.sector)
+        end
+        local msg
+        if ok then
+            msg = getText("IGUI_MTD_SectorSet", MTD.sectorDisplayName and MTD.sectorDisplayName(n) or tostring(n))
+        else
+            local err = tostring(n or "")
+            if err == "not_applicable" then
+                msg = getText("IGUI_MTD_SectorFail_NA")
+            elseif err == "disabled" then
+                msg = getText("IGUI_MTD_SectorFail_Disabled")
+            elseif err == "missing" then
+                msg = getText("IGUI_MTD_Fail_Missing")
+            else
+                msg = getText("IGUI_MTD_SectorFail", err)
+            end
+        end
+        MTD.notifyPlayer(player, msg)
+        if isServer() then
+            sendServerCommand(player, MTD.MOD_ID, "Status", statusPayload())
+        else
+            MTD._lastStatus = statusPayload()
+            if MTD.Client and MTD.Client.fireStatus then MTD.Client.fireStatus(MTD._lastStatus) end
         end
         return
     end
@@ -484,4 +557,4 @@ if Events.OnWeaponHitThumpable then
     end)
 end
 
-print("[MilitaryTowerDefense] MTD_ServerMain loaded (0.1.26)")
+print("[MilitaryTowerDefense] MTD_ServerMain loaded (0.1.31)")

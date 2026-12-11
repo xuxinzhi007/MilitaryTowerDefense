@@ -3,6 +3,7 @@ if isClient() then return end
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Sandbox"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_Systems"
 require "MilitaryTowerDefense/MTD_Persistence"
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
@@ -37,6 +38,42 @@ function MTD.createIsoEmplacement(sq, typeKey, north, ownerName)
     if not def or not sq then return nil end
     local cell = getWorld():getCell()
     local sprite = north and (def.northSprite or def.sprite) or def.sprite
+    -- 0.1.33: log sprite + shared texture bind (once per name).
+    if not MTD._spriteDiag then MTD._spriteDiag = {} end
+    if sprite and not MTD._spriteDiag[sprite] then
+        MTD._spriteDiag[sprite] = true
+        local ok = false
+        local detail = "nil"
+        if getSprite then
+            local spr = getSprite(sprite)
+            if spr then
+                ok = true
+                detail = "getSprite ok"
+                if spr.getName then detail = detail .. " name=" .. tostring(spr:getName()) end
+                local tex = nil
+                if spr.getTexture then
+                    tex = spr:getTexture()
+                end
+                if not tex and getTexture then
+                    tex = getTexture(sprite)
+                end
+                if tex then
+                    local tw, th = "?", "?"
+                    if tex.getWidth then tw = tostring(tex:getWidth()) end
+                    if tex.getHeight then th = tostring(tex:getHeight()) end
+                    detail = detail .. " tex=" .. tw .. "x" .. th
+                else
+                    ok = false
+                    detail = detail .. " tex=NIL"
+                end
+            else
+                detail = "getSprite returned nil"
+            end
+        else
+            detail = "getSprite missing"
+        end
+        print("[MilitaryTowerDefense] sprite diag " .. tostring(sprite) .. " => " .. detail .. (ok and "" or " (INVISIBLE RISK)"))
+    end
     local modData = {}
     local javaObject = IsoThumpable.new(cell, sq, sprite, north and true or false, modData)
     configureThumpable(javaObject, def, north)
@@ -50,7 +87,7 @@ function MTD.createIsoEmplacement(sq, typeKey, north, ownerName)
     return javaObject
 end
 
-function MTD.registerEmplacement(javaObject, typeKey, ownerName)
+function MTD.registerEmplacement(javaObject, typeKey, ownerName, kitUpgrade)
     local def = MTD.getDef(typeKey)
     if not def or not javaObject then return nil end
     local sq = javaObject:getSquare()
@@ -73,8 +110,15 @@ function MTD.registerEmplacement(javaObject, typeKey, ownerName)
         claymoreArmed = def.once and true or nil,
         broadcasting = false,
         baseId = nil,
+        upReinforced = 0,
+        upAmmoRack = 0,
+        upOptics = 0,
+        sector = "ALL",
     }
     data.emplacements[key] = emp
+    if kitUpgrade and MTD.applyKitUpgradeData then
+        MTD.applyKitUpgradeData(emp, kitUpgrade)
+    end
     if def.isBaseAnchor then
         MTD.ensureBaseForAnchor(emp)
     else
@@ -121,7 +165,10 @@ function MTD.removeEmplacement(key, dropKit, opts)
         end
     end
     if dropKit and def and def.kit and sq then
-        sq:AddWorldInventoryItem(def.kit, 0.5, 0.5, 0)
+        local dropped = sq:AddWorldInventoryItem(def.kit, 0.5, 0.5, 0)
+        if dropped and MTD.writeKitUpgradeData then
+            MTD.writeKitUpgradeData(dropped, emp)
+        end
     end
     if data.bases[key] then
         data.bases[key] = nil
@@ -260,10 +307,11 @@ function MTD.deployFromPlayer(player, typeKey, x, y, z, north)
     local kitType = def.kit
     local kit = inv:getFirstTypeRecurse(kitType)
     if not kit then return false, "no_kit" end
+    local kitUpgrade = MTD.readKitUpgradeData and MTD.readKitUpgradeData(kit) or nil
     inv:Remove(kit)
     local iso = MTD.createIsoEmplacement(sq, typeKey, north, MTD.playerName(player))
     if not iso then return false, "create_failed" end
-    local emp = MTD.registerEmplacement(iso, typeKey, MTD.playerName(player))
+    local emp = MTD.registerEmplacement(iso, typeKey, MTD.playerName(player), kitUpgrade)
     MTD.notifyPlayer(player, getText("IGUI_MTD_Deployed", getText(def.displayKey)))
     return true, emp
 end
@@ -313,10 +361,11 @@ function MTD.syncStatusToObjects(force)
                     key = key, x = emp.x, y = emp.y, z = emp.z,
                     t = st.t, h = st.h, mh = st.mh, a = st.a, ma = st.ma,
                     en = st.en, sr = st.sr, bc = st.bc, ca = st.ca,
+                    ur = st.ur, ua = st.ua, uo = st.uo, sc = st.sc,
                 })
             end
         end
     end
 end
 
-print("[MilitaryTowerDefense] MTD_Emplacement loaded (0.1.25)")
+print("[MilitaryTowerDefense] MTD_Emplacement loaded (0.1.32)")

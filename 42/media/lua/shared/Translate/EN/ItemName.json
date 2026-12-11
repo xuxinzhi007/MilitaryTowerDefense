@@ -30,5 +30,8 @@
     "MilitaryTowerDefense.Round40mm": "40mm Round",
     "MilitaryTowerDefense.Round40mmCrate": "40mm Round Crate",
     "MilitaryTowerDefense.ShotgunShellCrate": "Shotgun Shell Crate",
-    "MilitaryTowerDefense.FieldMedkit": "Field Medkit"
+    "MilitaryTowerDefense.FieldMedkit": "Field Medkit",
+    "MilitaryTowerDefense.ReinforceKit": "Reinforce Kit",
+    "MilitaryTowerDefense.AmmoRackKit": "Ammo Rack Kit",
+    "MilitaryTowerDefense.OpticsKit": "Optics / Ranging Kit"
 }

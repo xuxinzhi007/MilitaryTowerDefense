@@ -2,6 +2,7 @@ if isServer() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_WorldDraw"
 require "MilitaryTowerDefense/MTD_Sandbox"
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
@@ -54,12 +55,7 @@ local function claymoreRadius()
 end
 
 local function worldToScreen(x, y, z)
-    if not isoToScreenX or not isoToScreenY then return nil, nil end
-    -- isoToScreenX returns only the screen X; Y must come from isoToScreenY.
-    local sx = isoToScreenX(0, x, y, z or 0)
-    local sy = isoToScreenY(0, x, y, z or 0)
-    if type(sx) ~= "number" or type(sy) ~= "number" then return nil, nil end
-    return sx, sy
+    return MTD.Client.worldToScreen(x, y, z)
 end
 
 local function drawSegment(renderer, x0, y0, x1, y1, hw, r, g, b, a)
@@ -146,21 +142,7 @@ local function placementSquare()
 end
 
 local function findIso(sq)
-    if not sq then return nil, nil end
-    local objs = sq:getSpecialObjects()
-    if not objs then return nil, nil end
-    for i = 0, objs:size() - 1 do
-        local o = objs:get(i)
-        if o and instanceof(o, "IsoThumpable") then
-            if o.hasModData and o:hasModData() then
-                local md = o:getModData()
-                if md and md.MTD and md.MTD.type then
-                    return o, md.MTD
-                end
-            end
-        end
-    end
-    return nil, nil
+    return MTD.Client.findIsoOnSquare(sq)
 end
 
 local function mouseWorld(player)
@@ -270,4 +252,4 @@ function MTD.Client.drawClaymoreRange()
     end
 end
 
-print("[MilitaryTowerDefense] MTD_ClaymoreRange loaded (0.1.17)")
+print("[MilitaryTowerDefense] MTD_ClaymoreRange loaded (0.1.32 shared)")

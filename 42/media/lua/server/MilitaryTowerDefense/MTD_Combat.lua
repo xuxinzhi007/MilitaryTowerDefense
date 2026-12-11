@@ -3,6 +3,7 @@ if isClient() then return end
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Sandbox"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_Systems"
 require "MilitaryTowerDefense/MTD_Physics"
 require "MilitaryTowerDefense/MTD_Persistence"
 require "MilitaryTowerDefense/MTD_Emplacement"
@@ -307,16 +308,36 @@ local function zombiesInRange(cx, cy, cz, range, snapshot)
     return out
 end
 
-local function nearestZombie(cx, cy, cz, range, minRange, snapshot)
+local function nearestZombie(cx, cy, cz, range, minRange, snapshot, sector)
     local best, bestD = nil, nil
     local min2 = (minRange or 0) * (minRange or 0)
+    sector = sector or "ALL"
     for _, z in ipairs(zombiesInRange(cx, cy, cz, range, snapshot)) do
-        local d = MTD.dist2(cx, cy, z:getX(), z:getY())
-        if d >= min2 and (not bestD or d < bestD) then
-            best, bestD = z, d
+        local zx, zy = z:getX(), z:getY()
+        if MTD.pointInSector and not MTD.pointInSector(cx, cy, zx, zy, sector) then
+            -- outside assigned fire sector
+        else
+            local d = MTD.dist2(cx, cy, zx, zy)
+            if d >= min2 and (not bestD or d < bestD) then
+                best, bestD = z, d
+            end
         end
     end
     return best, bestD
+end
+
+local function filterSector(list, cx, cy, sector)
+    if not list or not sector or sector == "ALL" or not MTD.pointInSector then
+        return list
+    end
+    local out = {}
+    for i = 1, #list do
+        local z = list[i]
+        if MTD.pointInSector(cx, cy, z:getX(), z:getY(), sector) then
+            out[#out + 1] = z
+        end
+    end
+    return out
 end
 
 local function damageEmplacementsInAoe(cx, cy, cz, aoe, amount)
@@ -424,16 +445,17 @@ function MTD.fireEmplacement(emp, now, snapshot)
     if now < (emp.nextAcquireMs or 0) then return end
 
     local sb = MTD.getSandbox()
-    local range = (def.range or 10) * (sb.TurretRangeMult or 1)
+    local range = MTD.effectiveRange and MTD.effectiveRange(emp, def, sb) or ((def.range or 10) * (sb.TurretRangeMult or 1))
     local dmgMult = sb.TurretDamageMult or 1
     local ammoMult = sb.AmmoUseMult or 1
+    local sector = MTD.effectiveSector and MTD.effectiveSector(emp) or "ALL"
     local mx = emp.x + 0.5
     local my = emp.y + 0.5
     local mz = (emp.z or 0) + MUZZLE_Z
 
     if def.once then
         if not emp.claymoreArmed then return end
-        local zs = zombiesInRange(emp.x, emp.y, emp.z, range, snapshot)
+        local zs = filterSector(zombiesInRange(emp.x, emp.y, emp.z, range, snapshot), emp.x, emp.y, sector)
         if #zs == 0 then
             emp.nextAcquireMs = now + 600
             return
@@ -477,7 +499,7 @@ function MTD.fireEmplacement(emp, now, snapshot)
         end
     end
 
-    local target = nearestZombie(emp.x, emp.y, emp.z, range, def.minRange, snapshot)
+    local target = nearestZombie(emp.x, emp.y, emp.z, range, def.minRange, snapshot, sector)
     if not target then
         emp.nextAcquireMs = now + 600
         return
@@ -509,7 +531,11 @@ function MTD.fireEmplacement(emp, now, snapshot)
         if emp.type == "ShotgunNest" then
             local pellets = 0
             local spread = def.spreadRange or math.max(3, (def.range or 7) * 0.65)
-            for _, z in ipairs(zombiesInRange(emp.x, emp.y, emp.z, spread, snapshot)) do
+            -- Optics also stretch the scatter cone slightly.
+            if MTD.upgradeLevel then
+                spread = spread * (1 + 0.10 * MTD.upgradeLevel(emp, "Optics"))
+            end
+            for _, z in ipairs(filterSector(zombiesInRange(emp.x, emp.y, emp.z, spread, snapshot), emp.x, emp.y, sector)) do
                 if z ~= target and pellets < (def.extraPellets or 2) then
                     applyDamageToZombie(z, (def.damage or 0.3) * dmgMult * (def.pelletFactor or 0.45), 0, {
                         mode = "gun", ox = emp.x + 0.5, oy = emp.y + 0.5,
@@ -825,4 +851,4 @@ function MTD.useFieldMedkit(player)
     return true, healed
 end
 
-print("[MilitaryTowerDefense] MTD_Combat loaded (0.1.27 grenade delay, shotgun scatter)")
+print("[MilitaryTowerDefense] MTD_Combat loaded (0.1.31)")

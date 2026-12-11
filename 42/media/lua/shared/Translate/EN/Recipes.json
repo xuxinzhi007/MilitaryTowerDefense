@@ -36,5 +36,8 @@
     "MakeMTDFieldMedkit": "Assemble Field Medkit",
     "OpenMTDRound40mmCrate": "Open 40mm Round Crate",
     "OpenMTDShotgunShellCrate": "Open Shotgun Shell Crate",
-    "OpenMTDFieldMedkit": "Open Field Medkit"
+    "OpenMTDFieldMedkit": "Open Field Medkit",
+    "MakeMTDReinforceKit": "Assemble reinforce kit",
+    "MakeMTDAmmoRackKit": "Assemble ammo rack kit",
+    "MakeMTDOpticsKit": "Assemble optics / ranging kit"
 }

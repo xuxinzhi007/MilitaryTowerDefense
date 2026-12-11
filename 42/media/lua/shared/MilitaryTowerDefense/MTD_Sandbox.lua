@@ -36,6 +36,10 @@ local DEFAULTS = {
     -- RESERVED 0.1.21: no smart-zombie AI yet. Kept off and ignored by gameplay code.
     EnableSmartZombies = false,
     DebugFastHorde = false,
+    -- 0.1.31: upgrades + firing sectors. Defaults keep old-save feel (on, max 3).
+    EnableUpgrades = true,
+    MaxUpgradeLevel = 3,
+    EnableSectors = true,
 }
 
 local function readOpt(name, fallback)
@@ -65,6 +69,7 @@ function MTD.getSandbox()
     s.TurretRangeMult = clampNumber(s.TurretRangeMult, 0.5, 3.0, DEFAULTS.TurretRangeMult)
     s.AmmoUseMult = clampNumber(s.AmmoUseMult, 0.1, 5.0, DEFAULTS.AmmoUseMult)
     s.EarlyRewardMult = clampNumber(s.EarlyRewardMult, 1.0, 5.0, DEFAULTS.EarlyRewardMult)
+    s.MaxUpgradeLevel = math.floor(clampNumber(s.MaxUpgradeLevel, 0, 5, DEFAULTS.MaxUpgradeLevel) + 0.0001)
     -- 0.1.19: saves created before this version stored the old defaults
     -- (25 / 8 / 120). Treat exactly those old defaults as the new defaults.
     if s.HordeBaseCount == 25 and s.HordePerWaveBonus == 8 and s.HordeMaxCount == 120 then
@@ -100,4 +105,4 @@ function MTD.combatAttractVolume(baseVolume)
     return math.floor((baseVolume or 50) + 0.5)
 end
 
-print("[MilitaryTowerDefense] MTD_Sandbox loaded")
+print("[MilitaryTowerDefense] MTD_Sandbox loaded (0.1.31)")

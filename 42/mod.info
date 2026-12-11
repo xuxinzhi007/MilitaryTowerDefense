@@ -1,11 +1,11 @@
 name=Firebase
 id=MilitaryTowerDefense
 description=Build 42 Firebase：1993 年美军野战据点完整防御体系。四层防御、杀伤阵地、后勤补给、感知预警与指挥终端。支持单人与多人。
-modversion=0.1.30
+modversion=0.1.33
 versionMin=42.0
 author=xuxinzhi
-pack=MilitaryTowerDefense2x
 pack=MilitaryTowerDefense
+pack=MilitaryTowerDefense2x_v33
 tiledef=MilitaryTowerDefense 7421
 poster=poster.png
 icon=postericon.png

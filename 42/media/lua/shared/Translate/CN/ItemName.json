@@ -30,5 +30,8 @@
     "MilitaryTowerDefense.Round40mm": "40mm 榴弹",
     "MilitaryTowerDefense.Round40mmCrate": "40mm 榴弹箱",
     "MilitaryTowerDefense.ShotgunShellCrate": "霰弹箱",
-    "MilitaryTowerDefense.FieldMedkit": "野战医疗包"
+    "MilitaryTowerDefense.FieldMedkit": "野战医疗包",
+    "MilitaryTowerDefense.ReinforceKit": "加固套件",
+    "MilitaryTowerDefense.AmmoRackKit": "弹药架套件",
+    "MilitaryTowerDefense.OpticsKit": "光学测距套件"
 }

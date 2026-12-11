@@ -30,5 +30,8 @@
     "Tooltip_MTD_Round40mm": "Ammo for the grenade launcher nest.",
     "Tooltip_MTD_Round40mmCrate": "Open for 6× 40mm Rounds, or let a grenade nest auto-open it while reloading.",
     "Tooltip_MTD_ShotgunShellCrate": "Open for 2× Shotgun Shells boxes, or let a shotgun nest auto-open it while reloading.",
-    "Tooltip_MTD_FieldMedkit": "Field medkit. Right-click emergency treat to stop bleeding and restore some health (also leaves bandages), or open it in crafting for medical supplies."
+    "Tooltip_MTD_FieldMedkit": "Field medkit. Right-click emergency treat to stop bleeding and restore some health (also leaves bandages), or open it in crafting for medical supplies.",
+    "Tooltip_MTD_ReinforceKit": "Pays for a reinforce upgrade: raises max HP. You can also pay with planks, sheet metal, and scrap.",
+    "Tooltip_MTD_AmmoRackKit": "Pays for an ammo-rack upgrade: raises ammo capacity. You can also pay with metal pipes and sheet metal.",
+    "Tooltip_MTD_OpticsKit": "Pays for an optics/ranging upgrade: raises firing range. You can also pay with electronics scrap and a light bulb."
 }

@@ -2,6 +2,7 @@ if isServer() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_WorldDraw"
 require "MilitaryTowerDefense/MTD_ClaymoreRange" -- 0.1.17: loaded before this file registers OnPreUIDraw
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
@@ -47,6 +48,10 @@ local function copyState(args)
         sr = args.sr or args.stopReason,
         bc = args.bc or args.broadcasting or false,
         ca = args.ca ~= nil and args.ca or args.claymoreArmed,
+        ur = tonumber(args.ur or args.upReinforced) or 0,
+        ua = tonumber(args.ua or args.upAmmoRack) or 0,
+        uo = tonumber(args.uo or args.upOptics) or 0,
+        sc = args.sc or args.sector or "ALL",
         at = nowMs(),
     }
 end
@@ -71,24 +76,6 @@ function MTD.Client.addHealthBar(args)
         st.mh = math.max(1, tonumber(args.maxHealth) or st.mh)
         st.at = nowMs()
     end
-end
-
-local function findIso(sq)
-    if not sq then return nil end
-    local objs = sq:getSpecialObjects()
-    if not objs then return nil end
-    for i = 0, objs:size() - 1 do
-        local o = objs:get(i)
-        if o and instanceof(o, "IsoThumpable") then
-            if o.hasModData and o:hasModData() then
-                local md = o:getModData()
-                if md and md.MTD and md.MTD.type then
-                    return o, md.MTD
-                end
-            end
-        end
-    end
-    return nil
 end
 
 -- Resolve the best status for an emplacement object.
@@ -162,7 +149,7 @@ local function rescan()
         for dy = -r, r do
             local x, y = cx + dx, cy + dy
             local sq = cell:getGridSquare(x, y, pz)
-            local obj, mdMTD = findIso(sq)
+            local obj, mdMTD = MTD.Client.findIsoOnSquare(sq)
             if obj then
                 local ex, ey = x + 0.5, y + 0.5
                 local dp = math.sqrt(MTD.dist2(px, py, ex, ey))
@@ -194,16 +181,6 @@ local function rescan()
     end
 end
 
-local function worldToScreen(x, y, z)
-    if isoToScreenX and isoToScreenY then
-        local sx = isoToScreenX(0, x, y, z or 0)
-        local sy = isoToScreenY(0, x, y, z or 0)
-        if type(sx) ~= "number" or type(sy) ~= "number" then return nil, nil end
-        return sx, sy
-    end
-    return nil, nil
-end
-
 local function hpColor(frac)
     if frac > 0.55 then return 0.3, 0.9, 0.3 end
     if frac > 0.28 then return 0.95, 0.8, 0.15 end
@@ -211,7 +188,7 @@ local function hpColor(frac)
 end
 
 local function drawPanel(p)
-    local sx, sy = worldToScreen(p.x, p.y, p.z)
+    local sx, sy = MTD.Client.worldToScreen(p.x, p.y, p.z)
     if not sx then return end
     -- Refresh status cheaply from the object so HP/ammo stay current between scans.
     local obj = p.obj
@@ -310,4 +287,4 @@ end
 
 Events.OnPreUIDraw.Add(onPreUIDraw)
 
-print("[MilitaryTowerDefense] MTD_StatusOverlay loaded (0.1.10 single panel)")
+print("[MilitaryTowerDefense] MTD_StatusOverlay loaded (0.1.32 shared)")

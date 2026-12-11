@@ -2,6 +2,7 @@ if isServer() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_Systems"
 require "BuildingObjects/MTD_PlaceEmplacement"
 require "MilitaryTowerDefense/MTD_StatusOverlay"
 
@@ -106,6 +107,52 @@ local function onFillWorldObjectContextMenu(playerNum, context, worldobjects, te
         end)
     end
 
+    -- 0.1.31: upgrades (server-authoritative)
+    if MTD.upgradesEnabled and MTD.upgradesEnabled() and MTD.UPGRADE_ORDER then
+        local upOpt = sub:addOption(getText("ContextMenu_MTD_UpgradeMenu"), nil, nil)
+        local upSub = ISContextMenu:getNew(context)
+        sub:addSubMenu(upOpt, upSub)
+        local maxLv = MTD.maxUpgradeLevel and MTD.maxUpgradeLevel() or 3
+        for i = 1, #MTD.UPGRADE_ORDER do
+            local trackId = MTD.UPGRADE_ORDER[i]
+            local track = MTD.UPGRADE_TRACKS[trackId]
+            if track and track.applies(def) then
+                local lv = 0
+                if st then
+                    if trackId == "Reinforced" then lv = tonumber(st.ur) or 0
+                    elseif trackId == "AmmoRack" then lv = tonumber(st.ua) or 0
+                    elseif trackId == "Optics" then lv = tonumber(st.uo) or 0
+                    end
+                end
+                local label = getText(track.menuKey, tostring(lv), tostring(maxLv))
+                local opt = upSub:addOption(label, player, function()
+                    MTD.Client.send("Upgrade", { key = key, track = trackId })
+                end)
+                if lv >= maxLv and opt then
+                    opt.notAvailable = true
+                end
+            end
+        end
+    end
+
+    -- 0.1.31: firing sector for kill-layer
+    if def and MTD.canUseSector and MTD.canUseSector(def) and MTD.sectorsEnabled and MTD.sectorsEnabled() then
+        local cur = (st and st.sc) or "ALL"
+        local secOpt = sub:addOption(getText("ContextMenu_MTD_SectorMenu", MTD.sectorDisplayName and MTD.sectorDisplayName(cur) or tostring(cur)), nil, nil)
+        local secSub = ISContextMenu:getNew(context)
+        sub:addSubMenu(secOpt, secSub)
+        for i = 1, #MTD.SECTOR_ORDER do
+            local sk = MTD.SECTOR_ORDER[i]
+            local label = MTD.sectorDisplayName(sk)
+            if sk == cur then
+                label = getText("ContextMenu_MTD_SectorCurrent", label)
+            end
+            secSub:addOption(label, player, function()
+                MTD.Client.send("SetSector", { key = key, sector = sk })
+            end)
+        end
+    end
+
     sub:addOption(getText("ContextMenu_MTD_Repair"), player, function()
         MTD.Client.send("Repair", { key = key })
     end)
@@ -174,4 +221,4 @@ end
 
 Events.OnFillInventoryObjectContextMenu.Add(onFillInventoryObjectContextMenu)
 
-print("[MilitaryTowerDefense] MTD_ContextMenu loaded (0.1.26)")
+print("[MilitaryTowerDefense] MTD_ContextMenu loaded (0.1.31)")

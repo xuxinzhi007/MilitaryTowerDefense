@@ -6,6 +6,7 @@ require "ISUI/ISLabel"
 require "ISUI/ISScrollingListBox"
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_Systems"
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
 local MTD = MilitaryTowerDefense
@@ -45,7 +46,7 @@ function MTD_TerminalUI:createChildren()
     self.list = ISScrollingListBox:new(pad, y, self.width - pad * 2, self.height - y - 70)
     self.list:initialise()
     self.list:instantiate()
-    self.list.itemheight = 42
+    self.list.itemheight = 46
     self.list.font = UIFont.Small
     self.list.drawBorder = true
     self.list.backgroundColor = { r = 0.06, g = 0.06, b = 0.07, a = 0.95 }
@@ -102,6 +103,17 @@ function MTD_TerminalUI.drawEmpItem(list, y, item, alt)
     local line2 = string.format("HP %d/%d", emp.health or 0, emp.maxHealth or 0)
     if def and def.ammoType then
         line2 = line2 .. string.format("  AMMO %d/%d", emp.ammo or 0, emp.maxAmmo or 0)
+    end
+    local ur = emp.upReinforced or 0
+    local ua = emp.upAmmoRack or 0
+    local uo = emp.upOptics or 0
+    if ur > 0 or ua > 0 or uo > 0 then
+        line2 = line2 .. string.format("  UP R%d/A%d/O%d", ur, ua, uo)
+    end
+    if def and def.layer == "kill" then
+        local sec = emp.sector or "ALL"
+        local secName = MTD.sectorDisplayName and MTD.sectorDisplayName(sec) or tostring(sec)
+        line2 = line2 .. "  " .. getText("IGUI_MTD_TermSector", secName)
     end
     if emp.owner then line2 = line2 .. "  @" .. tostring(emp.owner) end
     list:drawText(line2, 30, y + 20, COLOR.muted.r, COLOR.muted.g, COLOR.muted.b, 1, UIFont.Small)
@@ -207,4 +219,4 @@ MTD.Client.addStatusListener(function(status)
     end
 end)
 
-print("[MilitaryTowerDefense] MTD_TerminalUI loaded")
+print("[MilitaryTowerDefense] MTD_TerminalUI loaded (0.1.31)")

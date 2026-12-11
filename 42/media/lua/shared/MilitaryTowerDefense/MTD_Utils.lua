@@ -1,3 +1,4 @@
+require "MilitaryTowerDefense/MTD_Systems"
 MilitaryTowerDefense = MilitaryTowerDefense or {}
 local MTD = MilitaryTowerDefense
 
@@ -191,7 +192,7 @@ end
 -- and pushes "EmpState" on change. The client reads those; it never asks the
 -- server every frame.
 -- ---------------------------------------------------------------------------
-MTD.STATUS_CODE_VERSION = 1
+MTD.STATUS_CODE_VERSION = 2
 
 function MTD.buildStatus(emp)
     if not emp then return nil end
@@ -205,6 +206,10 @@ function MTD.buildStatus(emp)
         sr = emp._stopReason,
         bc = emp.broadcasting and true or false,
         ca = emp.claymoreArmed,
+        ur = MTD.upgradeLevel and MTD.upgradeLevel(emp, "Reinforced") or (emp.upReinforced or 0),
+        ua = MTD.upgradeLevel and MTD.upgradeLevel(emp, "AmmoRack") or (emp.upAmmoRack or 0),
+        uo = MTD.upgradeLevel and MTD.upgradeLevel(emp, "Optics") or (emp.upOptics or 0),
+        sc = MTD.normalizeSector and MTD.normalizeSector(emp.sector) or (emp.sector or "ALL"),
     }
 end
 
@@ -212,6 +217,7 @@ local function sameStatus(a, b)
     if not a or not b then return false end
     return a.t == b.t and a.h == b.h and a.mh == b.mh and a.a == b.a and a.ma == b.ma
         and a.en == b.en and a.sr == b.sr and a.bc == b.bc and a.ca == b.ca
+        and a.ur == b.ur and a.ua == b.ua and a.uo == b.uo and a.sc == b.sc
 end
 MTD.sameStatus = sameStatus
 
@@ -304,6 +310,17 @@ function MTD.statusLines(st, withName)
     if st.t == "RadioAttractor" then
         lines[#lines + 1] = getText(st.bc and "IGUI_MTD_Status_BroadcastOn" or "IGUI_MTD_Status_BroadcastOff")
     end
+    -- 0.1.31: upgrade levels + firing sector
+    local ur = tonumber(st.ur) or 0
+    local ua = tonumber(st.ua) or 0
+    local uo = tonumber(st.uo) or 0
+    if ur > 0 or ua > 0 or uo > 0 then
+        lines[#lines + 1] = getText("IGUI_MTD_Status_Upgrades", tostring(ur), tostring(ua), tostring(uo))
+    end
+    local defKill = def and def.layer == "kill"
+    if defKill then
+        lines[#lines + 1] = getText("IGUI_MTD_Status_Sector", MTD.sectorDisplayName and MTD.sectorDisplayName(st.sc) or tostring(st.sc or "ALL"))
+    end
     local reason = MTD.statusStopReason(st)
     if reason then
         lines[#lines + 1] = getText("IGUI_MTD_Status_Stopped", getText(STOP_KEY[reason]))
@@ -311,5 +328,5 @@ function MTD.statusLines(st, withName)
     return lines
 end
 
-print("[MilitaryTowerDefense] MTD_Utils loaded (0.1.26)")
+print("[MilitaryTowerDefense] MTD_Utils loaded (0.1.32)")
 

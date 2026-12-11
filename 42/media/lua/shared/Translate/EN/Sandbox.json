@@ -39,5 +39,11 @@
     "Sandbox_MilitaryTowerDefense_EnableSmartZombies": "Smart zombies (reserved)",
     "Sandbox_MilitaryTowerDefense_EnableSmartZombies_tooltip": "Reserved toggle. This version does not change any behavior. Default off. Future pathing / emplacement-priority AI would plug in here.",
     "Sandbox_MilitaryTowerDefense_DebugFastHorde": "Debug: faster horde pace",
-    "Sandbox_MilitaryTowerDefense_DebugFastHorde_tooltip": "Force ~1 day interval and ~1 hour warning for QA."
+    "Sandbox_MilitaryTowerDefense_DebugFastHorde_tooltip": "Force ~1 day interval and ~1 hour warning for QA.",
+    "Sandbox_MilitaryTowerDefense_EnableUpgrades": "Enable emplacement upgrades",
+    "Sandbox_MilitaryTowerDefense_EnableUpgrades_tooltip": "Allow reinforce / ammo-rack / optics upgrades on deployed emplacements. Default on. Unupgraded emplacements behave as before.",
+    "Sandbox_MilitaryTowerDefense_MaxUpgradeLevel": "Max level per upgrade track",
+    "Sandbox_MilitaryTowerDefense_MaxUpgradeLevel_tooltip": "Max level for reinforce, ammo rack, and optics each. Default 3. 0 blocks further upgrades.",
+    "Sandbox_MilitaryTowerDefense_EnableSectors": "Enable assigned fire sectors",
+    "Sandbox_MilitaryTowerDefense_EnableSectors_tooltip": "Kill-layer emplacements can be limited to one of eight directions or omni. Default on; unset stays omni so old saves feel the same. When off, everything fires omni."
 }

@@ -183,3 +183,30 @@ option MilitaryTowerDefense.DebugFastHorde
     page = MilitaryTowerDefense,
     translation = MilitaryTowerDefense_DebugFastHorde,
 }
+
+option MilitaryTowerDefense.EnableUpgrades
+{
+    type = boolean,
+    default = true,
+    page = MilitaryTowerDefense,
+    translation = MilitaryTowerDefense_EnableUpgrades,
+}
+
+option MilitaryTowerDefense.MaxUpgradeLevel
+{
+    type = integer,
+    min = 0,
+    max = 5,
+    default = 3,
+    page = MilitaryTowerDefense,
+    translation = MilitaryTowerDefense_MaxUpgradeLevel,
+}
+
+option MilitaryTowerDefense.EnableSectors
+{
+    type = boolean,
+    default = true,
+    page = MilitaryTowerDefense,
+    translation = MilitaryTowerDefense_EnableSectors,
+}
+

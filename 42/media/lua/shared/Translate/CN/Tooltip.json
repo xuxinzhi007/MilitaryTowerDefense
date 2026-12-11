@@ -30,5 +30,8 @@
     "Tooltip_MTD_Round40mm": "榴弹发射阵地专用弹药。",
     "Tooltip_MTD_Round40mmCrate": "可打开得到 6 发 40mm 榴弹，也可在榴弹阵地补弹时自动拆开。",
     "Tooltip_MTD_ShotgunShellCrate": "可打开得到 2 盒霰弹，也可在霰弹阵地补弹时自动拆开。",
-    "Tooltip_MTD_FieldMedkit": "野战医疗包。右键紧急救治可止血并恢复一定伤势，同时留下绷带；也可在制作菜单打开成医疗物资。"
+    "Tooltip_MTD_FieldMedkit": "野战医疗包。右键紧急救治可止血并恢复一定伤势，同时留下绷带；也可在制作菜单打开成医疗物资。",
+    "Tooltip_MTD_ReinforceKit": "用于工事加固升级：提高耐久上限。也可用木板、金属板与金属废料直接支付升级。",
+    "Tooltip_MTD_AmmoRackKit": "用于弹药架升级：提高杀伤工事弹药上限。也可用金属管与金属板直接支付。",
+    "Tooltip_MTD_OpticsKit": "用于光学/测距升级：提高杀伤工事射程。也可用电子废料与灯泡直接支付。"
 }

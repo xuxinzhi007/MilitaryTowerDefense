@@ -36,5 +36,8 @@
     "MakeMTDFieldMedkit": "组装野战医疗包",
     "OpenMTDRound40mmCrate": "打开 40mm 榴弹箱",
     "OpenMTDShotgunShellCrate": "打开霰弹箱",
-    "OpenMTDFieldMedkit": "打开野战医疗包"
+    "OpenMTDFieldMedkit": "打开野战医疗包",
+    "MakeMTDReinforceKit": "组装加固套件",
+    "MakeMTDAmmoRackKit": "组装弹药架套件",
+    "MakeMTDOpticsKit": "组装光学测距套件"
 }

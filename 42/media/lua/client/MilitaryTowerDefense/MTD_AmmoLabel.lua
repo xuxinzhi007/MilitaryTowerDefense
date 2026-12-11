@@ -2,6 +2,7 @@ if isServer() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Utils"
+require "MilitaryTowerDefense/MTD_WorldDraw"
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
 local MTD = MilitaryTowerDefense
@@ -30,24 +31,6 @@ local lastScanMs = -1
 local disabled = false
 local errorLogged = false
 
-local function findIso(sq)
-    if not sq then return nil end
-    local objs = sq:getSpecialObjects()
-    if not objs then return nil end
-    for i = 0, objs:size() - 1 do
-        local o = objs:get(i)
-        if o and instanceof(o, "IsoThumpable") then
-            if o.hasModData and o:hasModData() then
-                local md = o:getModData()
-                if md and md.MTD and md.MTD.type then
-                    return o, md.MTD
-                end
-            end
-        end
-    end
-    return nil
-end
-
 local function rescan()
     labels = {}
     local player = getSpecificPlayer(0) or getPlayer()
@@ -61,7 +44,7 @@ local function rescan()
         for dy = -RADIUS, RADIUS do
             local x, y = cx + dx, cy + dy
             local sq = cell:getGridSquare(x, y, pz)
-            local obj, mdMTD = findIso(sq)
+            local obj, mdMTD = MTD.Client.findIsoOnSquare(sq)
             if obj and MTD.statusUsesAmmo(mdMTD.type) then
                 local ex, ey = x + 0.5, y + 0.5
                 local d = math.sqrt(MTD.dist2(px, py, ex, ey))
@@ -77,15 +60,6 @@ local function rescan()
     for i = 1, math.min(MAX_LABELS, #found) do
         labels[#labels + 1] = found[i]
     end
-end
-
-local function worldToScreen(x, y, z)
-    if not isoToScreenX or not isoToScreenY then return nil, nil end
-    local sx = isoToScreenX(0, x, y, z or 0)
-    local sy = isoToScreenY(0, x, y, z or 0)
-    if type(sx) ~= "number" or type(sy) ~= "number" then return nil, nil end
-    if sx ~= sx or sy ~= sy then return nil, nil end
-    return sx, sy
 end
 
 local function overlaps(a, b)
@@ -104,7 +78,7 @@ local function prepareLabel(l)
     end
     local st = l.st
     if not st or not MTD.statusUsesAmmo(st.t) then return nil end
-    local sx, sy = worldToScreen(l.x, l.y, l.z)
+    local sx, sy = MTD.Client.worldToScreen(l.x, l.y, l.z)
     if not sx then return nil end
 
     local a = math.floor(st.a or 0)
@@ -224,4 +198,4 @@ end
 
 Events.OnPreUIDraw.Add(onPreUIDraw)
 
-print("[MilitaryTowerDefense] MTD_AmmoLabel loaded (0.1.10)")
+print("[MilitaryTowerDefense] MTD_AmmoLabel loaded (0.1.32 shared)")

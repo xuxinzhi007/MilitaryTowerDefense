@@ -116,6 +116,21 @@ local function attachMethods(cls)
         o:init()
         o:setSprite(def.sprite)
         o:setNorthSprite(def.northSprite or def.sprite)
+        -- 0.1.33: placement preview uses same sprite names as IsoThumpable body
+        if not MilitaryTowerDefense._placeTexDiag then MilitaryTowerDefense._placeTexDiag = {} end
+        local sn = def.sprite
+        if sn and not MilitaryTowerDefense._placeTexDiag[sn] then
+            MilitaryTowerDefense._placeTexDiag[sn] = true
+            local tex = getTexture and getTexture(sn) or nil
+            local detail = "getTexture nil"
+            if tex then
+                local tw, th = "?", "?"
+                if tex.getWidth then tw = tostring(tex:getWidth()) end
+                if tex.getHeight then th = tostring(tex:getHeight()) end
+                detail = "getTexture " .. tw .. "x" .. th
+            end
+            print("[MilitaryTowerDefense] place preview tex " .. tostring(sn) .. " => " .. detail)
+        end
         o.typeKey = typeKey
         o.player = playerNum or 0
         o.skipBuildAction = true

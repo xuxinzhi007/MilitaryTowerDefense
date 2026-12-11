@@ -39,5 +39,11 @@
     "Sandbox_MilitaryTowerDefense_EnableSmartZombies": "智慧僵尸（预留）",
     "Sandbox_MilitaryTowerDefense_EnableSmartZombies_tooltip": "预留开关，当前版本不会改变任何行为。默认关闭。以后若实现绕路、优先打工事等 AI，再接入此选项。",
     "Sandbox_MilitaryTowerDefense_DebugFastHorde": "调试：加快尸潮节奏",
-    "Sandbox_MilitaryTowerDefense_DebugFastHorde_tooltip": "将间隔压到约 1 天、预警约 1 小时，便于验收。"
+    "Sandbox_MilitaryTowerDefense_DebugFastHorde_tooltip": "将间隔压到约 1 天、预警约 1 小时，便于验收。",
+    "Sandbox_MilitaryTowerDefense_EnableUpgrades": "启用工事升级",
+    "Sandbox_MilitaryTowerDefense_EnableUpgrades_tooltip": "允许对已部署工事进行加固、弹药架、光学等升级。默认开启，与未加入升级前不冲突（未升级时效果不变）。",
+    "Sandbox_MilitaryTowerDefense_MaxUpgradeLevel": "每项升级等级上限",
+    "Sandbox_MilitaryTowerDefense_MaxUpgradeLevel_tooltip": "加固 / 弹药架 / 光学各自的最高等级。默认 3。设为 0 等于禁止继续升级。",
+    "Sandbox_MilitaryTowerDefense_EnableSectors": "启用负责扇区",
+    "Sandbox_MilitaryTowerDefense_EnableSectors_tooltip": "杀伤工事可指定八方向之一或全向射击。默认开启；未设置时仍为全向，老存档行为不变。关闭后全部按全向处理。"
 }

@@ -371,4 +371,4 @@ function MTD.isEmptyTable(t)
     return true
 end
 
-print("[MilitaryTowerDefense] MTD_Defs loaded (0.1.27 distinct tiles)")
+print("[MilitaryTowerDefense] MTD_Defs loaded (0.1.32)")

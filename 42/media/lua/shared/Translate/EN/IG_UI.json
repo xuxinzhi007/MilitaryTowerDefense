@@ -124,5 +124,22 @@
     "IGUI_MTD_ReloadFail_NoAmmo_GrenadeNest": "Reload failed: no 40mm Round or 40mm Round Crate.",
     "IGUI_MTD_MotionSensorAlert": "%1 detected zombies nearby!",
     "IGUI_MTD_FieldMedkitUsed": "Field medkit used.",
-    "IGUI_MTD_FieldMedkitFail": "No field medkit."
+    "IGUI_MTD_FieldMedkitFail": "No field medkit.",
+    "IGUI_MTD_Sector_ALL": "Omni",
+    "IGUI_MTD_Status_Upgrades": "Upgrades: Reinforced %1 / Ammo rack %2 / Optics %3",
+    "IGUI_MTD_Status_Sector": "Sector: %1",
+    "IGUI_MTD_Upgraded": "Upgraded: %1 is now level %2",
+    "IGUI_MTD_UpgradeFail": "Upgrade failed: %1",
+    "IGUI_MTD_UpgradeFail_NoMats": "Upgrade failed: not enough materials. Use the matching upgrade kit, or planks/sheet metal/scrap, metal pipes, or electronics scrap and a light bulb.",
+    "IGUI_MTD_UpgradeFail_Max": "Upgrade failed: this track is already maxed.",
+    "IGUI_MTD_UpgradeFail_NA": "Upgrade failed: this emplacement cannot take that upgrade.",
+    "IGUI_MTD_UpgradeFail_Disabled": "Upgrade failed: upgrades are disabled in sandbox.",
+    "IGUI_MTD_SectorSet": "Assigned sector set to: %1",
+    "IGUI_MTD_SectorFail": "Sector change failed: %1",
+    "IGUI_MTD_SectorFail_NA": "Sector change failed: only kill-layer emplacements use sectors.",
+    "IGUI_MTD_SectorFail_Disabled": "Sector change failed: sectors are disabled in sandbox.",
+    "IGUI_MTD_TermSector": "SEC %1",
+    "IGUI_MTD_Upgrade_Reinforced": "Reinforce",
+    "IGUI_MTD_Upgrade_AmmoRack": "Ammo rack",
+    "IGUI_MTD_Upgrade_Optics": "Optics / ranging"
 }
