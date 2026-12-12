@@ -7,7 +7,7 @@
     "ContextMenu_MTD_Repair": "Repair emplacement",
     "ContextMenu_MTD_AttractorOn": "Start broadcast (attract horde)",
     "ContextMenu_MTD_AttractorOff": "Stop broadcast",
-    "ContextMenu_MTD_OpenTerminal": "Open command terminal",
+    "ContextMenu_MTD_OpenTerminal": "Open command screen",
     "ContextMenu_MTD_Pickup": "Dismantle and recover kit",
     "ContextMenu_MTD_ReloadAmmo": "Reload ammo (%1)",
     "ContextMenu_MTD_UseSignalFlare": "Use signal flare",
@@ -17,5 +17,14 @@
     "ContextMenu_MTD_Upgrade_AmmoRack": "Ammo rack (ammo cap) %1/%2",
     "ContextMenu_MTD_Upgrade_Optics": "Optics / ranging (range) %1/%2",
     "ContextMenu_MTD_SectorMenu": "Assigned sector: %1",
-    "ContextMenu_MTD_SectorCurrent": "✓ %1"
+    "ContextMenu_MTD_SectorCurrent": "✓ %1",
+    "ContextMenu_MTD_OpenSupply": "Open supply cache",
+    "ContextMenu_MTD_AbandonBase": "Mothball base",
+    "ContextMenu_MTD_ReenableBase": "Reactivate base",
+    "ContextMenu_MTD_DeleteBase": "Delete base",
+    "ContextMenu_MTD_InviteMember": "Invite member",
+    "ContextMenu_MTD_AcceptInvite": "Accept base invite",
+    "ContextMenu_MTD_DeclineInvite": "Decline base invite",
+    "ContextMenu_MTD_RemoveMember": "Remove member",
+    "ContextMenu_MTD_TransferCommander": "Transfer command"
 }

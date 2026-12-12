@@ -12,8 +12,8 @@
     "Tooltip_MTD_KitSearchlight": "Searchlight: expands sensing and night lighting.<br>If damaged, right-click \"Repair emplacement\". Prefers a Field Repair Kit.",
     "Tooltip_MTD_KitAlarm": "Field alarm: sounds during horde warnings.<br>If damaged, right-click \"Repair emplacement\". Prefers a Field Repair Kit.",
     "Tooltip_MTD_KitObservationPost": "Observation post: expands early-warning sense range.<br>If damaged, right-click \"Repair emplacement\". Prefers a Field Repair Kit.",
-    "Tooltip_MTD_KitTerminal": "Command terminal: base status and horde countdown.<br>If damaged, right-click \"Repair emplacement\". Prefers a Field Repair Kit.",
-    "Tooltip_MTD_KitRadioAttractor": "Radio attractor: broadcast to pull an early horde.<br>If damaged, right-click \"Repair emplacement\". Prefers a Field Repair Kit.",
+    "Tooltip_MTD_KitTerminal": "Portable command terminal. Carry it and right-click, or press F8, to open the command screen. It is not deployed on the ground. Weight 0.1. It can sit on a belt that has a walkie slot.",
+    "Tooltip_MTD_KitRadioAttractor": "Radio attractor: deploying it founds a base. It can also broadcast to pull an early horde.<br>Placing it inside a greyed base's range reactivates that base.<br>If damaged, right-click \"Repair emplacement\". Prefers a Field Repair Kit.",
     "Tooltip_MTD_SupplyCrate": "Military supply crate. Open it in the crafting menu for a 5.56 Ammo Crate, Field Repair Kit, and Mortar Shells. Sometimes dropped as a horde reward.",
     "Tooltip_MTD_MortarShell": "Mortar ammo. Right-click a mortar to reload.<br>Can also be packed into a Mortar Shell Crate.",
     "Tooltip_MTD_AmmoCrate556": "Field 5.56 ammo crate. Open for 3 boxes of 5.56, or let an MG nest auto-open it while reloading.",
@@ -33,5 +33,10 @@
     "Tooltip_MTD_FieldMedkit": "Field medkit. Right-click emergency treat to stop bleeding and restore some health (also leaves bandages), or open it in crafting for medical supplies.",
     "Tooltip_MTD_ReinforceKit": "Pays for a reinforce upgrade: raises max HP. You can also pay with planks, sheet metal, and scrap.",
     "Tooltip_MTD_AmmoRackKit": "Pays for an ammo-rack upgrade: raises ammo capacity. You can also pay with metal pipes and sheet metal.",
-    "Tooltip_MTD_OpticsKit": "Pays for an optics/ranging upgrade: raises firing range. You can also pay with electronics scrap and a light bulb."
+    "Tooltip_MTD_OpticsKit": "Pays for an optics/ranging upgrade: raises firing range. You can also pay with electronics scrap and a light bulb.",
+    "Tooltip_MTD_SupplyCache": "Base supply cache. Place it inside a base's range. Items inside count as that base's stores. Members can open it.",
+    "Tooltip_MTD_KitHMGNest": "Company heavy machine gun. Longer range than the squad MG, still fed with 5.56.<br>Uses the existing machine-gun tile. There is no new model.<br>Requires company echelon and fire-support tech.",
+    "Tooltip_MTD_KitHeavyMortar": "Heavy mortar. Longer reach than the squad mortar, and each shot uses two mortar shells.<br>Uses the existing mortar tile. There is no new model.<br>Requires company echelon and fire-support tech.",
+    "Tooltip_MTD_KitFlamerNest": "Flamethrower nest. Short-range area fire that consumes petrol cans.<br>Uses the existing grenade-nest tile. There is no new model.<br>Requires company echelon and fire-support tech.",
+    "Tooltip_MTD_KitFireMission": "Battalion fire-mission post. A signal flare calls one wide barrage.<br>Uses the existing observation-post tile. There is no new model.<br>Requires battalion echelon and battalion-support tech."
 }

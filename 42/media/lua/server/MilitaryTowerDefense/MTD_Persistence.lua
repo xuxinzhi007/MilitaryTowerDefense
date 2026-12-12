@@ -1,6 +1,7 @@
 if isClient() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
+require "MilitaryTowerDefense/MTD_BaseConfig"
 require "MilitaryTowerDefense/MTD_Utils"
 require "MilitaryTowerDefense/MTD_Systems"
 
@@ -23,6 +24,9 @@ function MTD.getData()
     end
     data.emplacements = data.emplacements or {}
     data.bases = data.bases or {}
+    if data.baseSchema ~= MTD.BASE_SCHEMA and MTD.Base and MTD.Base.migrate and not MTD._migratingBases then
+        MTD.Base.migrate(data)
+    end
     return data
 end
 
@@ -38,12 +42,16 @@ end
 
 function MTD.findBaseNear(x, y, z, radius)
     local data = MTD.getData()
-    local r2 = (radius or 40) * (radius or 40)
     local best, bestD = nil, nil
     for _, base in pairs(data.bases) do
         if (base.z or 0) == (z or 0) then
-            local d = MTD.dist2(x, y, base.x, base.y)
-            if d <= r2 and (not bestD or d < bestD) then
+            local range = radius
+            if MTD.Base and MTD.Base.radiusOf then
+                range = MTD.Base.radiusOf(base)
+            end
+            range = range or 40
+            local d = MTD.dist2(x, y, base.x or 0, base.y or 0)
+            if d <= range * range and (not bestD or d < bestD) then
                 best, bestD = base, d
             end
         end
@@ -89,6 +97,9 @@ end
 Events.OnInitGlobalModData.Add(function(isNewGame)
     local data = MTD.getData()
     -- 0.1.31: fill upgrade/sector defaults for older saves (behavior stays omni / unupgraded).
+    if MTD.Base and MTD.Base.migrate then
+        MTD.Base.migrate(data)
+    end
     if data and data.emplacements then
         for _, emp in pairs(data.emplacements) do
             if emp.upReinforced == nil then emp.upReinforced = 0 end

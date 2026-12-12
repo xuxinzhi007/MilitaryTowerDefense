@@ -4,6 +4,7 @@ require "MilitaryTowerDefense/MTD_Defs"
 require "MilitaryTowerDefense/MTD_Sandbox"
 require "MilitaryTowerDefense/MTD_Utils"
 require "MilitaryTowerDefense/MTD_Persistence"
+require "MilitaryTowerDefense/MTD_Base"
 require "MilitaryTowerDefense/MTD_Emplacement"
 require "MilitaryTowerDefense/MTD_Physics"
 require "MilitaryTowerDefense/MTD_Combat"
@@ -13,6 +14,13 @@ require "MilitaryTowerDefense/MTD_Delay"
 require "MilitaryTowerDefense/MTD_Sense"
 require "MilitaryTowerDefense/MTD_Upgrade"
 require "MilitaryTowerDefense/MTD_Systems"
+require "MilitaryTowerDefense/MTD_NPCApi"
+require "MilitaryTowerDefense/MTD_ArmyConfig"
+require "MilitaryTowerDefense/MTD_ArmySupply"
+require "MilitaryTowerDefense/MTD_ArmyNPCAdapter"
+require "MilitaryTowerDefense/MTD_ArmyOrders"
+require "MilitaryTowerDefense/MTD_Survivors"
+require "MilitaryTowerDefense/MTD_Army"
 
 MilitaryTowerDefense = MilitaryTowerDefense or {}
 local MTD = MilitaryTowerDefense
@@ -60,6 +68,9 @@ local function statusPayload()
             attractorBy = b.attractorBy,
             periodicEnabled = MTD.getSandbox().EnablePeriodicHorde ~= false,
         })
+        if MTD.Base and MTD.Base.fillStatus then
+            MTD.Base.fillStatus(bases[#bases], b)
+        end
     end
     return { emplacements = list, bases = bases, worldAgeHours = nowH }
 end
@@ -101,6 +112,16 @@ local function handleCommand(module, command, player, args)
 
     if command == "Deploy" then
         local ok, err = MTD.deployFromPlayer(player, args.type, args.x, args.y, args.z, args.north)
+        -- Multiplayer shows DeployResult on the client. Single player does not send that packet.
+        if not ok and not isServer() then
+            local text = nil
+            if tostring(err) == "not_deployable" then
+                text = getText("IGUI_MTD_TerminalNotDeployable")
+            elseif tostring(err) == "outside_base" then
+                text = getText("IGUI_MTD_SupplyOutsideBase")
+            end
+            if text then MTD.notifyPlayer(player, text) end
+        end
         if isServer() then
             sendServerCommand(player, MTD.MOD_ID, "DeployResult", { ok = ok and true or false, err = tostring(err or "") })
             if ok then sendServerCommand(player, MTD.MOD_ID, "Status", statusPayload()) end
@@ -147,6 +168,10 @@ local function handleCommand(module, command, player, args)
                     Mortar = "IGUI_MTD_ReloadFail_NoAmmo_Mortar",
                     ShotgunNest = "IGUI_MTD_ReloadFail_NoAmmo_ShotgunNest",
                     GrenadeNest = "IGUI_MTD_ReloadFail_NoAmmo_GrenadeNest",
+                    HMGNest = "IGUI_MTD_ReloadFail_NoAmmo_HMGNest",
+                    HeavyMortar = "IGUI_MTD_ReloadFail_NoAmmo_HeavyMortar",
+                    FlamerNest = "IGUI_MTD_ReloadFail_NoAmmo_FlamerNest",
+                    FireMission = "IGUI_MTD_ReloadFail_NoAmmo_FireMission",
                 }
                 local k = emp and perType[emp.type] or nil
                 msg = getText(k or "IGUI_MTD_ReloadFail_NoAmmo")
@@ -319,13 +344,38 @@ local function handleCommand(module, command, player, args)
     end
 
     if command == "OpenTerminal" then
-        -- 0.1.8: only a command terminal may request the terminal status.
+        -- A deployed legacy terminal, or the portable terminal in the player's inventory.
         local emp = args.key and MTD.getData().emplacements[args.key] or nil
-        if not emp or emp.type ~= "Terminal" then
+        local worldOk = emp and emp.type == "Terminal"
+        local carried = MTD.playerHasPortableTerminal and MTD.playerHasPortableTerminal(player)
+        if args.key then
+            if not worldOk then
+                return
+            end
+        elseif not carried then
+            MTD.notifyPlayer(player, getText("IGUI_MTD_NeedPortableTerminal"))
             return
         end
         if isServer() then sendServerCommand(player, MTD.MOD_ID, "Status", statusPayload()) end
+        if not isServer() then
+            MTD._lastStatus = statusPayload()
+        end
         return
+    end
+
+    -- Base lifecycle, membership, anchors, supply access.
+    if MTD.Base and MTD.Base.handleCommand then
+        if MTD.Base.handleCommand(command, player, args) then
+            return
+        end
+    end
+
+    -- Army branch owns soldier / squad / training commands.
+    -- Implement them on MTD.Army.handleCommand and return true when handled.
+    if MTD.Army and MTD.Army.handleCommand then
+        if MTD.Army.handleCommand(command, player, args) then
+            return
+        end
     end
 end
 

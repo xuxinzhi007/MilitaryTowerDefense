@@ -1,6 +1,7 @@
 if isServer() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
+require "MilitaryTowerDefense/MTD_BaseConfig"
 require "MilitaryTowerDefense/MTD_Utils"
 require "MilitaryTowerDefense/MTD_Systems"
 require "BuildingObjects/MTD_PlaceEmplacement"
@@ -45,7 +46,7 @@ local function addDeployOptions(player, context, sq)
     local sub
     for fullType, typeKey in pairs(MTD.KitToType) do
         local kit = inv:getFirstTypeRecurse(fullType)
-        if kit then
+        if kit and typeKey ~= "Terminal" then
             if not sub then
                 local opt = context:addOption(getText("ContextMenu_MTD_DeployMenu"), nil, nil)
                 sub = ISContextMenu:getNew(context)
@@ -166,11 +167,107 @@ local function onFillWorldObjectContextMenu(playerNum, context, worldobjects, te
         end)
     end
 
+    if typeKey == "SupplyCache" then
+        sub:addOption(getText("ContextMenu_MTD_OpenSupply"), player, function()
+            MTD.Client.send("OpenSupply", { key = key })
+        end)
+    end
+
+    if typeKey == "Terminal" or typeKey == "RadioAttractor" then
+        sub:addOption(getText("ContextMenu_MTD_AbandonBase"), player, function()
+            MTD.Client.send("AbandonBase", { key = key })
+        end)
+        sub:addOption(getText("ContextMenu_MTD_ReenableBase"), player, function()
+            MTD.Client.send("ReenableBase", { key = key })
+        end)
+        sub:addOption(getText("ContextMenu_MTD_DeleteBase"), player, function()
+            local width, height = 360, 160
+            local x = (getCore():getScreenWidth() - width) / 2
+            local y = (getCore():getScreenHeight() - height) / 2
+            pcall(require, "ISUI/ISModalDialog")
+            if not ISModalDialog then return end
+            local modal = ISModalDialog:new(x, y, width, height, getText("IGUI_MTD_BaseDeleteConfirm"), true, nil, function(_, button)
+                if button and button.internal == "YES" then
+                    MTD.Client.send("DeleteBase", { key = key, confirm = true })
+                end
+            end)
+            modal:initialise()
+            modal:addToUIManager()
+        end)
+        if isClient() then
+            local players = getOnlinePlayers and getOnlinePlayers() or nil
+            if players and players.size and players:size() > 0 then
+                local invOpt = sub:addOption(getText("ContextMenu_MTD_InviteMember"), nil, nil)
+                local invSub = ISContextMenu:getNew(context)
+                sub:addSubMenu(invOpt, invSub)
+                for i = 0, players:size() - 1 do
+                    local other = players:get(i)
+                    local name = other and MTD.playerName(other) or nil
+                    if name and name ~= MTD.playerName(player) then
+                        invSub:addOption(name, player, function()
+                            MTD.Client.send("InviteMember", { key = key, name = name })
+                        end)
+                    end
+                end
+            end
+            local status = MTD.Client.status
+            local baseRow = nil
+            if status and status.bases and status.emplacements then
+                local baseId = nil
+                for i = 1, #status.emplacements do
+                    if status.emplacements[i].key == key then
+                        baseId = status.emplacements[i].baseId
+                    end
+                end
+                if baseId then
+                    for i = 1, #status.bases do
+                        if status.bases[i].id == baseId then
+                            baseRow = status.bases[i]
+                        end
+                    end
+                end
+            end
+            local myName = MTD.playerName(player)
+            if baseRow and baseRow.invites then
+                for i = 1, #baseRow.invites do
+                    if baseRow.invites[i] == myName then
+                        sub:addOption(getText("ContextMenu_MTD_AcceptInvite"), player, function()
+                            MTD.Client.send("AcceptInvite", { key = key })
+                        end)
+                        sub:addOption(getText("ContextMenu_MTD_DeclineInvite"), player, function()
+                            MTD.Client.send("DeclineInvite", { key = key })
+                        end)
+                    end
+                end
+            end
+            if baseRow and baseRow.commander == myName and baseRow.members and #baseRow.members > 0 then
+                local rmOpt = sub:addOption(getText("ContextMenu_MTD_RemoveMember"), nil, nil)
+                local rmSub = ISContextMenu:getNew(context)
+                sub:addSubMenu(rmOpt, rmSub)
+                local trOpt = sub:addOption(getText("ContextMenu_MTD_TransferCommander"), nil, nil)
+                local trSub = ISContextMenu:getNew(context)
+                sub:addSubMenu(trOpt, trSub)
+                for i = 1, #baseRow.members do
+                    local memberName = baseRow.members[i]
+                    rmSub:addOption(memberName, player, function()
+                        MTD.Client.send("RemoveMember", { key = key, name = memberName })
+                    end)
+                    trSub:addOption(memberName, player, function()
+                        MTD.Client.send("TransferCommander", { key = key, name = memberName })
+                    end)
+                end
+            end
+        end
+    end
+
     -- 0.1.8: only the command terminal opens the command terminal panel.
     if typeKey == "Terminal" then
         sub:addOption(getText("ContextMenu_MTD_OpenTerminal"), player, function()
-            MTD.Client.send("OpenTerminal", { key = key })
-            if MTD.Client.openTerminal then MTD.Client.openTerminal() end
+            if MTD.Client.tryOpenPortableTerminal then
+                MTD.Client.tryOpenPortableTerminal()
+            elseif MTD.Client.openTerminal then
+                MTD.Client.openTerminal()
+            end
         end)
     end
 
@@ -207,8 +304,18 @@ local function onFillInventoryObjectContextMenu(playerNum, context, items)
         end)
         return
     end
+    if fullType == MTD.PORTABLE_TERMINAL then
+        context:addOption(getText("ContextMenu_MTD_OpenTerminal"), player, function()
+            if MTD.Client.tryOpenPortableTerminal then
+                MTD.Client.tryOpenPortableTerminal()
+            elseif MTD.Client.openTerminal then
+                MTD.Client.openTerminal()
+            end
+        end)
+        return
+    end
     local typeKey = MTD.KitToType[fullType]
-    if not typeKey then return end
+    if not typeKey or typeKey == "Terminal" then return end
     local def = MTD.getDef(typeKey)
     context:addOption(getText("ContextMenu_MTD_DeployHere", getText(def and def.displayKey or typeKey)), player, function()
         if MTD_PlaceEmplacement and MTD_PlaceEmplacement.startPlacement then

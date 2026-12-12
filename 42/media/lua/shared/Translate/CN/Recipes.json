@@ -12,7 +12,7 @@
     "MakeMTDSearchlight": "组装探照灯",
     "MakeMTDAlarm": "组装野战警报器",
     "MakeMTDObservationPost": "搭建观察哨",
-    "MakeMTDTerminal": "组装军事指挥终端",
+    "MakeMTDTerminal": "制作便携指挥终端",
     "MakeMTDRadioAttractor": "改装无线电吸引装置",
     "MakeMTDMortarShell": "制作迫击炮弹",
     "MakeMTDAmmoCrate556": "装箱 5.56 弹药箱",
@@ -39,5 +39,10 @@
     "OpenMTDFieldMedkit": "打开野战医疗包",
     "MakeMTDReinforceKit": "组装加固套件",
     "MakeMTDAmmoRackKit": "组装弹药架套件",
-    "MakeMTDOpticsKit": "组装光学测距套件"
+    "MakeMTDOpticsKit": "组装光学测距套件",
+    "MakeMTDSupplyCache": "制作据点军需箱",
+    "MakeMTDHMGNest": "组装连级重机枪阵地",
+    "MakeMTDHeavyMortar": "组装重迫击炮阵地",
+    "MakeMTDFlamerNest": "组装火焰喷射阵地",
+    "MakeMTDFireMission": "搭建营级火力呼唤哨"
 }

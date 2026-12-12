@@ -557,8 +557,16 @@ function MTD.tickHordeBase(base)
     end
 
     if not sb.EnablePeriodicHorde then return end
-    -- If no anchor emplacement left, skip
-    local emp = MTD.getData().emplacements[base.id]
+    -- Abandoned bases keep their record but do not schedule the next periodic horde.
+    if base.abandoned then return end
+    -- Anchor lookup used to be emplacements[base.id] when the id was the square key.
+    -- Stable ids live on the base; the anchor square is anchorKey.
+    local emp = nil
+    if MTD.anchorEmplacement then
+        emp = MTD.anchorEmplacement(base)
+    else
+        emp = MTD.getData().emplacements[base.id]
+    end
     if not emp then return end
 
     local nextAt = base.nextHordeAtHours or (nowH + 24)

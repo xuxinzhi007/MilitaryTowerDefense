@@ -134,8 +134,9 @@ module MilitaryTowerDefense
     {
         DisplayCategory = Electronics,
         ItemType = base:normal,
-        Weight = 5.0,
+        Weight = 0.1,
         Icon = MTD_Terminal,
+        AttachmentType = Walkie,
         WorldStaticModel = ElectronicsScrap,
         Tooltip = Tooltip_MTD_KitTerminal,
     }
@@ -208,6 +209,20 @@ module MilitaryTowerDefense
         Icon = MTD_SupplyCrate,
         WorldStaticModel = MTD_SupplyCrate,
         Tooltip = Tooltip_MTD_SupplyCrate,
+    }
+
+    item SupplyCache
+    {
+        DisplayCategory = Container,
+        ItemType = base:container,
+        Weight = 4.0,
+        Icon = MTD_SupplyCrate,
+        Capacity = 50,
+        WeightReduction = 0,
+        CloseSound = CloseBag,
+        OpenSound = OpenBag,
+        PutInSound = PutItemInBag,
+        Tooltip = Tooltip_MTD_SupplyCache,
     }
 
     item SignalFlare
@@ -349,5 +364,45 @@ module MilitaryTowerDefense
         Icon = MTD_ObservationPost,
         WorldStaticModel = MTD_KitMotionSensor,
         Tooltip = Tooltip_MTD_OpticsKit,
+    }
+
+    item KitHMGNest
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 14.0,
+        Icon = MTD_MGNest,
+        WorldStaticModel = AssaultRifle,
+        Tooltip = Tooltip_MTD_KitHMGNest,
+    }
+
+    item KitHeavyMortar
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 16.0,
+        Icon = MTD_Mortar,
+        WorldStaticModel = PipeBomb,
+        Tooltip = Tooltip_MTD_KitHeavyMortar,
+    }
+
+    item KitFlamerNest
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 12.0,
+        Icon = MTD_GrenadeNest,
+        WorldStaticModel = PipeBomb,
+        Tooltip = Tooltip_MTD_KitFlamerNest,
+    }
+
+    item KitFireMission
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:normal,
+        Weight = 6.0,
+        Icon = MTD_ObservationPost,
+        WorldStaticModel = MTD_KitMotionSensor,
+        Tooltip = Tooltip_MTD_KitFireMission,
     }
 }

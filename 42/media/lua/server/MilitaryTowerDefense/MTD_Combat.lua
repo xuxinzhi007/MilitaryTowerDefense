@@ -507,13 +507,16 @@ function MTD.fireEmplacement(emp, now, snapshot)
 
     if def.aoe and def.aoe > 0 then
         local tx, ty = target:getX(), target:getY()
-        if emp.type == "Mortar" or emp.type == "GrenadeNest" then
+        if emp.type == "Mortar" or emp.type == "GrenadeNest"
+            or emp.type == "HeavyMortar" or emp.type == "FireMission" then
             -- Shell is only launched here. Damage resolves on landing
             -- (see MTD.tickMortarShells). Grenade nest uses a shorter flight
             -- so the impact matches the faster tracer arc.
             local flight = MTD.MORTAR_FLIGHT_MS
             if emp.type == "GrenadeNest" then
                 flight = def.flightMs or 350
+            elseif emp.type == "HeavyMortar" or emp.type == "FireMission" then
+                flight = def.flightMs or MTD.MORTAR_FLIGHT_MS
             end
             MTD.queueMortarShell(tx, ty, emp.z or 0, def.aoe, (def.damage or 0.5) * dmgMult,
                 def.friendlyFire and (12 * dmgMult) or 0, now, flight)

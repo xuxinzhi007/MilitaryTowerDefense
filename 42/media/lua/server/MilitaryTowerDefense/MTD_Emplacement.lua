@@ -1,6 +1,7 @@
 if isClient() then return end
 
 require "MilitaryTowerDefense/MTD_Defs"
+require "MilitaryTowerDefense/MTD_BaseConfig"
 require "MilitaryTowerDefense/MTD_Sandbox"
 require "MilitaryTowerDefense/MTD_Utils"
 require "MilitaryTowerDefense/MTD_Systems"
@@ -150,6 +151,11 @@ function MTD.removeEmplacement(key, dropKit, opts)
     local def = MTD.getDef(emp.type)
     local skipIso = opts and opts.isoAlreadyGone
     local sq = getCell():getGridSquare(emp.x, emp.y, emp.z)
+    local packedSupply = false
+    if emp.type == "SupplyCache" and dropKit and sq and not skipIso and MTD.Base and MTD.Base.dropSupplyItem then
+        MTD.Base.dropSupplyItem(emp, sq)
+        packedSupply = true
+    end
     if sq and not skipIso then
         local objs = sq:getSpecialObjects()
         if objs then
@@ -164,13 +170,15 @@ function MTD.removeEmplacement(key, dropKit, opts)
             end
         end
     end
-    if dropKit and def and def.kit and sq then
+    if dropKit and not packedSupply and def and def.kit and sq then
         local dropped = sq:AddWorldInventoryItem(def.kit, 0.5, 0.5, 0)
         if dropped and MTD.writeKitUpgradeData then
             MTD.writeKitUpgradeData(dropped, emp)
         end
     end
-    if data.bases[key] then
+    if MTD.Base and MTD.Base.onAnchorRemoved then
+        MTD.Base.onAnchorRemoved(emp)
+    elseif data.bases[key] then
         data.bases[key] = nil
     end
     data.emplacements[key] = nil
@@ -301,16 +309,42 @@ function MTD.deployFromPlayer(player, typeKey, x, y, z, north)
     local sq = getCell():getGridSquare(x, y, z)
     if not sq then return false, "no_square" end
     local key = MTD.makeKey(x, y, z)
+    if typeKey == "Terminal" then
+        return false, "not_deployable"
+    end
     if MTD.getData().emplacements[key] then return false, "occupied" end
     if MTD.findIsoOnSquare(sq, nil) then return false, "occupied" end
+    if typeKey == "SupplyCache" then
+        local near = MTD.findBaseNear(x, y, z)
+        if not near then return false, "outside_base" end
+    end
     local inv = player:getInventory()
     local kitType = def.kit
     local kit = inv:getFirstTypeRecurse(kitType)
     if not kit then return false, "no_kit" end
     local kitUpgrade = MTD.readKitUpgradeData and MTD.readKitUpgradeData(kit) or nil
+    local heldSupply = nil
+    if typeKey == "SupplyCache" and MTD.Base and MTD.Base.takeKitContents then
+        heldSupply = MTD.Base.takeKitContents(kit)
+    end
     inv:Remove(kit)
     local iso = MTD.createIsoEmplacement(sq, typeKey, north, MTD.playerName(player))
-    if not iso then return false, "create_failed" end
+    if not iso then
+        local restored = inv:AddItem(kit)
+        if restored and heldSupply and MTD.Base and MTD.Base.fillSupplyFromHeld then
+            local back = restored.getItemContainer and restored:getItemContainer() or nil
+            if not back and restored.getInventory then back = restored:getInventory() end
+            if back then
+                for i = 1, #heldSupply do
+                    if heldSupply[i] then back:AddItem(heldSupply[i]) end
+                end
+            end
+        end
+        return false, "create_failed"
+    end
+    if typeKey == "SupplyCache" and MTD.Base and MTD.Base.fillSupplyFromHeld then
+        MTD.Base.fillSupplyFromHeld(iso, heldSupply)
+    end
     local emp = MTD.registerEmplacement(iso, typeKey, MTD.playerName(player), kitUpgrade)
     MTD.notifyPlayer(player, getText("IGUI_MTD_Deployed", getText(def.displayKey)))
     return true, emp

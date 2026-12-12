@@ -12,9 +12,10 @@
     "MilitaryTowerDefense.KitSearchlight": "Searchlight Kit",
     "MilitaryTowerDefense.KitAlarm": "Field Alarm Kit",
     "MilitaryTowerDefense.KitObservationPost": "Observation Post Kit",
-    "MilitaryTowerDefense.KitTerminal": "Command Terminal Kit",
+    "MilitaryTowerDefense.KitTerminal": "Portable Command Terminal",
     "MilitaryTowerDefense.KitRadioAttractor": "Radio Attractor Kit",
     "MilitaryTowerDefense.SupplyCrate": "Supply Crate",
+    "MilitaryTowerDefense.SupplyCache": "Base Supply Cache",
     "MilitaryTowerDefense.MortarShell": "Mortar Shell",
     "MilitaryTowerDefense.AmmoCrate556": "5.56 Ammo Crate",
     "MilitaryTowerDefense.AmmoCrate308": "7.62 Ammo Crate",
@@ -33,5 +34,9 @@
     "MilitaryTowerDefense.FieldMedkit": "Field Medkit",
     "MilitaryTowerDefense.ReinforceKit": "Reinforce Kit",
     "MilitaryTowerDefense.AmmoRackKit": "Ammo Rack Kit",
-    "MilitaryTowerDefense.OpticsKit": "Optics / Ranging Kit"
+    "MilitaryTowerDefense.OpticsKit": "Optics / Ranging Kit",
+    "MilitaryTowerDefense.KitHMGNest": "Company HMG Nest Kit",
+    "MilitaryTowerDefense.KitHeavyMortar": "Heavy Mortar Kit",
+    "MilitaryTowerDefense.KitFlamerNest": "Flamethrower Nest Kit",
+    "MilitaryTowerDefense.KitFireMission": "Fire Mission Post Kit"
 }

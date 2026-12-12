@@ -7,7 +7,7 @@
     "ContextMenu_MTD_Repair": "维修工事",
     "ContextMenu_MTD_AttractorOn": "开始广播（吸引尸潮）",
     "ContextMenu_MTD_AttractorOff": "停止广播",
-    "ContextMenu_MTD_OpenTerminal": "打开指挥终端",
+    "ContextMenu_MTD_OpenTerminal": "打开指挥界面",
     "ContextMenu_MTD_Pickup": "拆除并回收套件",
     "ContextMenu_MTD_ReloadAmmo": "补充弹药（%1）",
     "ContextMenu_MTD_UseSignalFlare": "使用信号照明弹",
@@ -17,5 +17,14 @@
     "ContextMenu_MTD_Upgrade_AmmoRack": "弹药架（弹药上限）%1/%2",
     "ContextMenu_MTD_Upgrade_Optics": "光学/测距（射程）%1/%2",
     "ContextMenu_MTD_SectorMenu": "负责扇区：%1",
-    "ContextMenu_MTD_SectorCurrent": "✓ %1"
+    "ContextMenu_MTD_SectorCurrent": "✓ %1",
+    "ContextMenu_MTD_OpenSupply": "打开军需箱",
+    "ContextMenu_MTD_AbandonBase": "弃用据点",
+    "ContextMenu_MTD_ReenableBase": "重新启用据点",
+    "ContextMenu_MTD_DeleteBase": "删除据点",
+    "ContextMenu_MTD_InviteMember": "邀请成员",
+    "ContextMenu_MTD_AcceptInvite": "接受据点邀请",
+    "ContextMenu_MTD_DeclineInvite": "拒绝据点邀请",
+    "ContextMenu_MTD_RemoveMember": "移除成员",
+    "ContextMenu_MTD_TransferCommander": "转让指挥官"
 }

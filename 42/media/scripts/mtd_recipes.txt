@@ -680,4 +680,89 @@ module MilitaryTowerDefense
             item 1 MilitaryTowerDefense.OpticsKit,
         }
     }
+
+    craftRecipe MakeMTDSupplyCache
+    {
+        time = 150,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 4 [Base.Plank] mode:destroy,
+            item 4 [Base.Nails] mode:destroy,
+            item 1 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.SupplyCache,
+        }
+    }
+
+    craftRecipe MakeMTDHMGNest
+    {
+        time = 400,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 6 [Base.Sandbag] mode:destroy,
+            item 2 [Base.AssaultRifle] mode:destroy,
+            item 2 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitHMGNest,
+        }
+    }
+
+    craftRecipe MakeMTDHeavyMortar
+    {
+        time = 450,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 4 [Base.MetalPipe] mode:destroy,
+            item 4 [MilitaryTowerDefense.MortarShell] mode:destroy,
+            item 4 [Base.ScrapMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitHeavyMortar,
+        }
+    }
+
+    craftRecipe MakeMTDFlamerNest
+    {
+        time = 380,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 2 [Base.PetrolCan] mode:destroy,
+            item 2 [Base.MetalPipe] mode:destroy,
+            item 1 [Base.SheetMetal] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitFlamerNest,
+        }
+    }
+
+    craftRecipe MakeMTDFireMission
+    {
+        time = 360,
+        Tags = InHandCraft;CanBeDoneFromFloor,
+        category = MilitaryTowerDefense,
+        inputs
+        {
+            item 3 [MilitaryTowerDefense.SignalFlare] mode:destroy,
+            item 2 [Base.ElectronicsScrap] mode:destroy,
+            item 1 [Base.LightBulb] mode:destroy,
+        }
+        outputs
+        {
+            item 1 MilitaryTowerDefense.KitFireMission,
+        }
+    }
 }

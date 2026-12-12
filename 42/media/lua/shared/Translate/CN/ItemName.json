@@ -12,9 +12,10 @@
     "MilitaryTowerDefense.KitSearchlight": "探照灯套件",
     "MilitaryTowerDefense.KitAlarm": "警报器套件",
     "MilitaryTowerDefense.KitObservationPost": "观察哨套件",
-    "MilitaryTowerDefense.KitTerminal": "军事指挥终端套件",
+    "MilitaryTowerDefense.KitTerminal": "便携指挥终端",
     "MilitaryTowerDefense.KitRadioAttractor": "无线电吸引装置套件",
     "MilitaryTowerDefense.SupplyCrate": "军需补给箱",
+    "MilitaryTowerDefense.SupplyCache": "据点军需箱",
     "MilitaryTowerDefense.MortarShell": "迫击炮弹",
     "MilitaryTowerDefense.AmmoCrate556": "5.56 弹药箱",
     "MilitaryTowerDefense.AmmoCrate308": "7.62 弹药箱",
@@ -33,5 +34,9 @@
     "MilitaryTowerDefense.FieldMedkit": "野战医疗包",
     "MilitaryTowerDefense.ReinforceKit": "加固套件",
     "MilitaryTowerDefense.AmmoRackKit": "弹药架套件",
-    "MilitaryTowerDefense.OpticsKit": "光学测距套件"
+    "MilitaryTowerDefense.OpticsKit": "光学测距套件",
+    "MilitaryTowerDefense.KitHMGNest": "连级重机枪阵地套件",
+    "MilitaryTowerDefense.KitHeavyMortar": "重迫击炮阵地套件",
+    "MilitaryTowerDefense.KitFlamerNest": "火焰喷射阵地套件",
+    "MilitaryTowerDefense.KitFireMission": "营级火力呼唤哨套件"
 }

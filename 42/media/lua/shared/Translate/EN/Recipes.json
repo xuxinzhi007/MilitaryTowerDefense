@@ -12,7 +12,7 @@
     "MakeMTDSearchlight": "Assemble Searchlight",
     "MakeMTDAlarm": "Assemble Field Alarm",
     "MakeMTDObservationPost": "Build Observation Post",
-    "MakeMTDTerminal": "Assemble Command Terminal",
+    "MakeMTDTerminal": "Make Portable Command Terminal",
     "MakeMTDRadioAttractor": "Convert Radio Attractor",
     "MakeMTDMortarShell": "Make Mortar Shells",
     "MakeMTDAmmoCrate556": "Pack 5.56 Ammo Crate",
@@ -39,5 +39,10 @@
     "OpenMTDFieldMedkit": "Open Field Medkit",
     "MakeMTDReinforceKit": "Assemble reinforce kit",
     "MakeMTDAmmoRackKit": "Assemble ammo rack kit",
-    "MakeMTDOpticsKit": "Assemble optics / ranging kit"
+    "MakeMTDOpticsKit": "Assemble optics / ranging kit",
+    "MakeMTDSupplyCache": "Make Base Supply Cache",
+    "MakeMTDHMGNest": "Build Company HMG Nest",
+    "MakeMTDHeavyMortar": "Build Heavy Mortar",
+    "MakeMTDFlamerNest": "Build Flamethrower Nest",
+    "MakeMTDFireMission": "Build Fire Mission Post"
 }

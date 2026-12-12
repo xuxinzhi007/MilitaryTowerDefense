@@ -73,7 +73,8 @@ Events.OnServerCommand.Add(function(module, command, args)
         showNotify(args.text)
     elseif command == "DeployResult" then
         if not args.ok then
-            showNotify(getText("IGUI_MTD_DeployFail", tostring(args.err or "")))
+            local text = MTD.Client.deployFailText and MTD.Client.deployFailText(args.err) or nil
+            showNotify(text or getText("IGUI_MTD_DeployFail", tostring(args.err or "")))
         end
     elseif command == "Tracer" then
         if MTD.Client.addTracer then
@@ -100,7 +101,9 @@ end)
 
 local function onKeyPressed(key)
     if Keyboard and Keyboard.KEY_F8 and key == Keyboard.KEY_F8 then
-        if MTD.Client.openTerminal then
+        if MTD.Client.tryOpenPortableTerminal then
+            MTD.Client.tryOpenPortableTerminal()
+        elseif MTD.Client.openTerminal then
             MTD.Client.openTerminal()
         end
     end

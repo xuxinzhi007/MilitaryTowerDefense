@@ -1,0 +1,34 @@
+Living Fellows (MIT) — ideas adapted into Firebase NPC modules.
+
+The movement, follow, combat, equipment and attribute layout in
+42/media/lua/server/MilitaryTowerDefense/MTD_NPC*.lua and
+42/media/lua/client/MilitaryTowerDefense/MTD_NPCClient.lua
+is a rewrite for MilitaryTowerDefense (Firebase). It does not load
+vendor/living-fellows at runtime and does not include Living Fellows
+audio. Pixabay LFUrinate.ogg is not used.
+
+Source: https://github.com/thorelvin/living-fellows
+Commit: 4eaa6d6b6ffe7196ab164bd2474c6803ca3b1829
+License text: vendor/living-fellows/LICENSE
+
+MIT License
+
+Copyright (c) 2026 Living Fellows: Companion contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -4,6 +4,7 @@
 -- (server scripts load later). Derive lazily when the player starts placing.
 
 require "MilitaryTowerDefense/MTD_Defs"
+require "MilitaryTowerDefense/MTD_BaseConfig"
 require "MilitaryTowerDefense/MTD_Utils"
 require "TimedActions/MTD_DeployAction"
 
@@ -172,6 +173,13 @@ end
 
 function PlaceAPI.startPlacement(player, typeKey)
     if not player or not typeKey then return end
+    if typeKey == "Terminal" then
+        local note = MilitaryTowerDefense and MilitaryTowerDefense.notifyPlayer
+        if note then
+            note(player, getText("IGUI_MTD_TerminalNotDeployable"))
+        end
+        return
+    end
     local cls = ensureDerived()
     if not cls then
         local pendingPlayer, pendingType = player, typeKey

@@ -249,6 +249,10 @@ local AMMO_NAME_KEY = {
     Mortar = "MilitaryTowerDefense.MortarShell",
     ShotgunNest = "Base.ShotgunShells",
     GrenadeNest = "MilitaryTowerDefense.Round40mm",
+    HMGNest = "Base.556Bullets",
+    HeavyMortar = "MilitaryTowerDefense.MortarShell",
+    FlamerNest = "Base.PetrolCan",
+    FireMission = "MilitaryTowerDefense.SignalFlare",
 }
 local AMMO_NAME_FALLBACK = {
     MGNest = "5.56x45mm",
@@ -256,6 +260,10 @@ local AMMO_NAME_FALLBACK = {
     Mortar = "Mortar Shell",
     ShotgunNest = "Shotgun Shells",
     GrenadeNest = "40mm Round",
+    HMGNest = "5.56x45mm",
+    HeavyMortar = "Mortar Shell",
+    FlamerNest = "Petrol Can",
+    FireMission = "Signal Flare",
 }
 
 function MTD.requiredAmmoName(typeKey)
@@ -277,6 +285,10 @@ local NEED_KEY = {
     Mortar = "IGUI_MTD_Status_NeedAmmo_Mortar",
     ShotgunNest = "IGUI_MTD_Status_NeedAmmo_ShotgunNest",
     GrenadeNest = "IGUI_MTD_Status_NeedAmmo_GrenadeNest",
+    HMGNest = "IGUI_MTD_Status_NeedAmmo_HMGNest",
+    HeavyMortar = "IGUI_MTD_Status_NeedAmmo_HeavyMortar",
+    FlamerNest = "IGUI_MTD_Status_NeedAmmo_FlamerNest",
+    FireMission = "IGUI_MTD_Status_NeedAmmo_FireMission",
 }
 
 function MTD.requiredAmmoStatusLine(typeKey)
